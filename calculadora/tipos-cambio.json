@@ -1,0 +1,61 @@
+{
+  "fecha": "2026-11-30",
+  "base": "USD",
+  "nota": "Unidades de cada moneda por 1 dólar estadounidense. Tipo de cambio orientativo. Se actualiza cada semana con el flujo de n8n «Intermediano - Tipos de cambio de la calculadora».",
+  "tasas": {
+    "USD": 1,
+    "EUR": 0.917936,
+    "BRL": 5.559303,
+    "MXN": 19.698642,
+    "CAD": 1.427758,
+    "HKD": 7.832385,
+    "CLP": 1033.62,
+    "COP": 3498.46,
+    "PEN": 3.484,
+    "UYU": 40.613,
+    "CRC": 443.771717
+  },
+  "fuentes": {
+    "EUR": {
+      "fecha": "2026-11-30",
+      "fuente": "Banco Central Europeo, tipos de referencia del euro"
+    },
+    "BRL": {
+      "fecha": "2026-11-30",
+      "fuente": "Banco Central Europeo (cruce con el dólar)"
+    },
+    "MXN": {
+      "fecha": "2026-11-30",
+      "fuente": "Banco Central Europeo (cruce con el dólar)"
+    },
+    "CAD": {
+      "fecha": "2026-11-30",
+      "fuente": "Banco Central Europeo (cruce con el dólar)"
+    },
+    "HKD": {
+      "fecha": "2026-11-30",
+      "fuente": "Banco Central Europeo (cruce con el dólar)"
+    },
+    "CLP": {
+      "fecha": "2026-11-30",
+      "fuente": "Banco Central de Chile, dólar observado"
+    },
+    "COP": {
+      "fecha": "2026-11-28",
+      "fuente": "Superintendencia Financiera de Colombia, TRM (datos.gov.co)"
+    },
+    "PEN": {
+      "fecha": "2026-11-26",
+      "fuente": "Banco Central de Reserva del Perú, tipo de cambio del sistema bancario (venta)"
+    },
+    "UYU": {
+      "fecha": "2026-11-27",
+      "fuente": "Banco Central del Uruguay, dólar billete"
+    },
+    "CRC": {
+      "fecha": "2026-11-30",
+      "fuente": "ExchangeRate-API (fuente no oficial)",
+      "url": "https://www.exchangerate-api.com"
+    }
+  }
+}

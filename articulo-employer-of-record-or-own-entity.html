@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employer of Record or Own Entity? A Decision Framework for International Hiring | Intermediano</title>
+<meta name="description" content="Companies hiring in other countries often need to decide between using an Employer of Record (EOR) or setting up their own local company">
+<link rel="canonical" href="https://intermediano.com/articulo-employer-of-record-or-own-entity/">
+<meta property="og:type" content="article"><meta property="og:title" content="Employer of Record or Own Entity? A Decision Framework for International Hiring"><meta property="og:image" content="https://intermediano.com/img/blog/eor-o-entidad.jpg">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Employer of Record or Own Entity? A Decision Framework for International Hiring", "description": "Companies hiring in other countries often need to decide between using an Employer of Record (EOR) or setting up their own local company…", "image": "https://intermediano.com/img/blog/eor-o-entidad.jpg", "datePublished": "2026-10-20", "dateModified": "2026-10-20", "inLanguage": "en", "wordCount": 1545, "author": {"@type": "Organization", "name": "Intermediano"}, "publisher": {"@type": "Organization", "name": "Intermediano", "logo": {"@type": "ImageObject", "url": "https://intermediano.com/img/logo-color.png"}}, "mainEntityOfPage": "https://intermediano.com/articulo-employer-of-record-or-own-entity/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://intermediano.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://intermediano.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Employer of Record or Own Entity? A Decision Framework for International Hiring", "item": "https://intermediano.com/articulo-employer-of-record-or-own-entity/"}]}]</script>
+<meta http-equiv="Cache-Control" content="no-cache">
+<style>
+:root{
+  --red:#d92c2c; --salmon:#ff4d4d; --sky:#4f8cff; --gray:#454545; --ink:#1a1a1a; --off:#f7f7f7;
+  --muted:#6b6b6b; --line:rgba(26,26,26,.09);
+  --ocean:#e9edf2; --panel:#e8ebef; --land:#cdd3da; --border:#e9edf2;
+  --ease:cubic-bezier(.2,0,0,1);
+  --gutter:clamp(16px,2.2vw,32px);
+  --sec:clamp(72px,8vw,128px);   /* espacio entre secciones */
+}
+@font-face {
+  font-family: 'Google Sans Flex';
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/google-sans-flex-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Google Sans Flex';
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/google-sans-flex-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font-family:"Google Sans Flex",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+/* ===== NAVBAR ESTÁTICA · Intermediano ===== */
+:root{
+  --nv-red:#d92c2c;--nv-wine:#b31f23;--nv-ink:#1a1a1a;--nv-text:#333;--nv-soft:#454545;--nv-mute:#666;
+  --nv-line:rgba(17,17,17,.08);--nv-ease:cubic-bezier(.2,.7,.2,1);
+}
+
+/* Barra */
+.nv{position:absolute;top:14px;left:16px;right:16px;z-index:20;max-width:1240px;margin:0 auto;
+  background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid var(--nv-line);border-radius:12px;box-shadow:0 14px 40px -20px rgba(0,0,0,.35)}
+.nv-in{position:relative;height:62px;display:flex;align-items:center;justify-content:center;padding:0 12px 0 22px}
+.nv-logo{position:absolute;left:22px;top:50%;transform:translateY(-50%);display:block}
+.nv-logo img{display:block;height:28px;width:auto}
+
+/* Enlaces centrales */
+.nv-links{display:flex;align-items:center;gap:30px}
+.nv-links>a{position:relative;font-size:15.5px;font-weight:500;letter-spacing:-.01em;color:var(--nv-text);text-decoration:none;line-height:24px}
+.nv-links>a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;background:var(--nv-red);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--nv-ease)}
+.nv-links>a:hover,.nv-links>a[aria-expanded="true"],.nv-links>a[aria-current="page"]{color:var(--nv-ink)}
+.nv-links>a:hover::after,.nv-links>a[aria-expanded="true"]::after,.nv-links>a[aria-current="page"]::after{transform:scaleX(1)}
+
+/* Derecha: idioma + contacto */
+.nv-right{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:54px}
+.nv-cta{display:block;padding:10px 18px;border-radius:10px;background:var(--nv-red);color:#fff;font-size:14.5px;font-weight:500;letter-spacing:-.01em;text-decoration:none;transition:background .25s}
+.nv-cta:hover{background:var(--nv-wine)}
+
+.lsel{position:relative}
+.lsel-b{display:inline-flex;align-items:center;gap:7px;padding:7px 14px 7px 11px;border:1px solid var(--nv-ink);border-radius:10px;background:#fff;color:var(--nv-ink);font:500 14.5px/1.55 "Google Sans Flex",Arial,sans-serif;letter-spacing:-.01em;cursor:pointer;transition:background .2s}
+.lsel-b:hover,.lsel.open .lsel-b{background:#f6f2ee}
+.lsel-g{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.lsel-l{position:absolute;top:calc(100% + 10px);right:0;z-index:60;width:290px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid #ece8e3;border-radius:12px;box-shadow:0 22px 50px -16px rgba(0,0,0,.25);
+  opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .25s,visibility 0s .25s}
+.lsel.open .lsel-l{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.lsel-l a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--nv-soft);font-size:15px;font-weight:500;letter-spacing:-.01em;text-decoration:none}
+.lsel-l a b{color:var(--nv-ink);font-weight:600}
+.lsel-l a:hover,.lsel-l a:focus-visible,.lsel-l a[aria-current]{background:#f6f2ee}
+.lsel-l img{width:20px;height:20px}
+.lsel-ok{width:18px;height:18px;margin-left:auto;fill:none;stroke:var(--nv-ink);stroke-width:1.8}
+
+/* Desplegables (mega) */
+.mega-backdrop{position:fixed;inset:0;z-index:18;background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
+  opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+body.mega-open .mega-backdrop{opacity:1;visibility:visible;transition-delay:0s}
+.mega{position:absolute;top:86px;left:16px;right:16px;z-index:19;max-width:1240px;margin:0 auto;box-sizing:border-box;padding:30px 34px;
+  background:#fff;border:1px solid var(--nv-line);border-radius:12px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);
+  opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .4s var(--nv-ease),visibility 0s .4s}
+.mega.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.mega::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}   /* puente invisible sobre el hueco */
+.mx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px 60px}
+.mx-t{margin:0;font-size:clamp(32px,2.8vw,42px);font-weight:500;letter-spacing:-.04em;line-height:1.05;color:var(--nv-ink)}
+.mx-d{margin:10px 0 0;max-width:320px;font-size:15px;line-height:1.45;color:var(--nv-mute)}
+.mx-r{padding-top:22px}
+.mx-list{display:grid;grid-template-columns:repeat(2,max-content);gap:4px 48px}
+.mx-list.mx-flags{grid-template-columns:repeat(3,max-content)}
+.mx-list a{display:inline-flex;align-items:center;gap:9px;padding:4px 0;font-size:15.5px;color:var(--nv-soft);text-decoration:none;transition:color .2s,opacity .3s}
+.mx-list a img{width:18px;height:18px;border-radius:50%;object-fit:cover}
+.mx-list a.mx-calc{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.mx-list a.mx-calc small{font-size:12.5px;font-weight:400;line-height:1.4;color:#6b7179;letter-spacing:0;white-space:normal;max-width:30em}
+
+.mx-list:hover a{opacity:.45}
+.mx-list a:hover,.mx-list a:focus-visible{opacity:1;color:var(--nv-wine)}
+.mx-all{display:inline-block;margin-top:14px;font-size:15px;font-weight:500;color:var(--nv-wine);text-decoration:none}
+
+/* Botón de menú (solo pantallas estrechas) */
+.nv-menu{display:none;align-items:center;gap:10px;padding:9px 14px;border:0;border-radius:10px;background:var(--nv-ink);color:#fff;font:500 14px "Google Sans Flex",Arial,sans-serif;cursor:pointer}
+.nv-menu i{position:relative;width:14px;height:8px}
+.nv-menu i::before,.nv-menu i::after{content:"";position:absolute;left:0;right:0;height:1.6px;background:currentColor;transition:transform .3s var(--nv-ease)}
+.nv-menu i::before{top:0}.nv-menu i::after{bottom:0}
+.nv.open .nv-menu i::before{transform:translateY(3.2px) rotate(45deg)}
+.nv.open .nv-menu i::after{transform:translateY(-3.2px) rotate(-45deg)}
+
+@media (max-width:1100px){
+  .mega,.mega-backdrop{display:none}
+  .nv-in{justify-content:flex-end;padding-right:10px}
+  .nv-right{position:static;transform:none;gap:10px}
+  .nv-right .nv-cta,.nv-right .lsel{display:none}
+  .nv-menu{display:inline-flex}
+  .nv-links{position:absolute;top:calc(100% + 8px);left:-1px;right:-1px;flex-direction:column;align-items:flex-start;gap:4px;padding:18px 22px 22px;
+    background:#fff;border:1px solid var(--nv-line);border-radius:12px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);
+    opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .35s var(--nv-ease),visibility 0s .35s}
+  .nv.open .nv-links{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  .nv-links>a{font-size:22px;letter-spacing:-.03em;padding:4px 0}
+  .nv-links>a::after{display:none}
+  .nv-links .nv-cta{margin-top:12px;font-size:15px}
+}
+@media (min-width:1101px){.nv-links .nv-cta{display:none}}
+@media (prefers-reduced-motion:reduce){.nv *,.mega,.mega-backdrop,.lsel-l{transition:none!important}}
+/* Pastilla flotante al bajar (la barra de arriba se queda arriba) */
+.pn{--pe:cubic-bezier(.2,.7,.2,1);position:fixed;top:14px;left:50%;z-index:60;width:min(1200px,calc(100% - 32px));transform:translate(-50%,-160%);opacity:0;pointer-events:none;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(17,17,17,.08);border-radius:16px;box-shadow:0 14px 40px -20px rgba(0,0,0,.35);transition:width .75s var(--pe),transform .6s var(--pe),opacity .35s,background .4s}
+html.pn-on .pn{width:min(420px,calc(100% - 32px));transform:translate(-50%,0);opacity:1;pointer-events:auto}
+html.pn-on .pn.open{width:min(540px,calc(100% - 32px));background:#fff}
+.pn-top{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 8px 0 18px}
+.pn-logo{display:block;line-height:0}.pn-logo img{height:24px;width:auto}
+.pn-btn{display:flex;align-items:center;gap:12px;background:none;border:0;cursor:pointer;font:500 14px/1 "Google Sans Flex",Arial,sans-serif;color:var(--ink);padding:9px 12px;border-radius:10px;transition:background .25s}
+.pn-btn:hover{background:rgba(0,0,0,.06)}
+.pn-btn .l2,.pn.open .pn-btn .l1{display:none}.pn.open .pn-btn .l2{display:inline}
+.pn-ic{position:relative;width:22px;height:12px}
+.pn-ic i{position:absolute;left:0;right:0;height:1.6px;background:var(--ink);border-radius:2px;transition:transform .45s var(--pe),top .45s var(--pe)}
+.pn-ic i:first-child{top:2px}.pn-ic i:last-child{top:9px}
+.pn.open .pn-ic i:first-child{top:5.5px;transform:rotate(45deg)}.pn.open .pn-ic i:last-child{top:5.5px;transform:rotate(-45deg)}
+.pn-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--pe)}
+.pn.open .pn-body{grid-template-rows:1fr}
+.pn-in{overflow:hidden;min-height:0;padding:0 18px}
+.pn-in{max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain}
+.pn-list{list-style:none;margin:4px 0 0;padding:0}
+.pn-list>li{opacity:0;transform:translateY(12px);transition:opacity .4s,transform .5s var(--pe)}
+.pn.open .pn-list>li,.pn.open .pn-cta-row{opacity:1;transform:none;transition-delay:calc(.05s * var(--i) + .12s)}
+.pn-it{display:flex;align-items:center;gap:8px;width:100%;padding:7px 0;border:0;background:none;cursor:pointer;font:500 22px/1.2 "Google Sans Flex",Arial,sans-serif;letter-spacing:-.03em;color:var(--ink);text-align:left;transition:filter .35s,opacity .35s,color .2s}
+.pn-list:hover>li>.pn-it{filter:blur(2px);opacity:.35}
+.pn-list>li>.pn-it:hover,.pn-list>li>.pn-it:focus-visible,.pn-list>li>.pn-acc[aria-expanded="true"]{filter:none;opacity:1}
+.pn-ch{width:14px;height:14px;color:#8a8a8a;transition:transform .35s var(--pe)}
+.pn-acc[aria-expanded="true"] .pn-ch{transform:rotate(180deg)}
+.pn-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--pe)}
+.pn-acc[aria-expanded="true"]+.pn-sub{grid-template-rows:1fr}
+.pn-sub-in{overflow:hidden;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+.pn-sub-in a{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:14.5px;color:#555;transition:color .2s}
+.pn-sub-in a:hover,.pn-sub-in a:focus-visible{color:var(--red)}
+.pn-sub-in img{width:16px;height:16px;border-radius:50%;object-fit:cover}
+.pn-sub-in a:first-child{margin-top:2px}
+.pn-sub-in .pn-all{grid-column:1/-1;margin:4px 0 10px;font-weight:500;color:var(--red)}
+.pn-cta-row{display:flex;align-items:center;gap:8px;margin-top:16px;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .5s var(--pe)}
+.pn-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 16px;border-radius:10px;font-size:14px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;transition:background .2s}
+.pn-b-red{background:var(--red);color:#fff}.pn-b-red:hover{background:#b92222}
+.pn-b-ink{background:var(--ink);color:#fff}.pn-b-ink:hover{background:#000}
+.pn-b-wa{width:42px;padding:0;background:#25d366;color:#fff}.pn-b-wa:hover{background:#1fb457}
+.pn-foot{border-top:1px solid rgba(0,0,0,.1);margin-top:16px;padding:12px 0 16px;font-size:13px;color:#8a8a8a}
+.pn-foot small{font-size:13px}.pn-foot a{color:var(--ink)}.pn-foot a:hover{color:var(--red)}
+/* el resto de la página queda translúcido mientras la pastilla está abierta */
+.pn-backdrop{position:fixed;inset:0;z-index:59;background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+html.pn-open .pn-backdrop{opacity:1;visibility:visible;transition-delay:0s}
+@media (max-width:480px){.pn-b-ink span{display:none}.pn-b-ink{width:42px;padding:0}}
+@media (prefers-reduced-motion:reduce){.pn,.pn *,.pn-backdrop{transition:none!important}}
+/* botón Contáctanos dentro de la pastilla y WhatsApp flotante abajo a la derecha */
+.pn-r{display:flex;align-items:center;gap:4px}
+.pn-cta{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:10px;background:var(--red);color:#fff;font-size:14px;font-weight:500;letter-spacing:-.01em;transition:background .2s}
+.pn-cta:hover{background:#b92222}
+html.pn-on .pn{width:min(480px,calc(100% - 32px))}
+html.pn-on .pn.open{width:min(560px,calc(100% - 32px))}
+.wa-fab{position:fixed;right:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px);z-index:55;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);transition:transform .3s cubic-bezier(.34,1.5,.64,1),background .2s}
+.wa-fab:hover{transform:scale(1.08);background:#1fb457}
+.wa-fab:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+html.pn-open .wa-fab{opacity:0;pointer-events:none}
+
+
+/* Enlace con flecha (como Text Arrow CTA): al pasar el ratón la flecha de la derecha se va, entra otra por la izquierda y la línea se rellena */
+.tcta{position:relative;display:inline-block;padding-bottom:8px;color:var(--ink);font-size:clamp(16px,1.2vw,18px);letter-spacing:-.02em;line-height:1}
+.tc-top{position:relative;display:flex;align-items:center;gap:10px}
+.tc-top svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.34,1.4,.64,1),opacity .3s}
+.tc-l{position:absolute;left:0;top:50%;transform:translateY(-50%) scale(0) rotate(-90deg);opacity:0}
+.tc-t{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.tc-line{position:absolute;left:0;right:0;bottom:0;height:1.5px;background:#c9cfd6;overflow:hidden}
+.tc-line::after{content:"";position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.65,0,.35,1)}
+.tcta:hover .tc-l,.tcta:focus-visible .tc-l{transform:translateY(-50%) scale(1) rotate(0);opacity:1}
+.tcta:hover .tc-t,.tcta:focus-visible .tc-t{transform:translateX(26px)}
+.tcta:hover .tc-r,.tcta:focus-visible .tc-r{transform:scale(0) rotate(90deg);opacity:0}
+.tcta:hover .tc-line::after,.tcta:focus-visible .tc-line::after{transform:scaleX(1)}
+.tcta:focus-visible{outline:none}
+@media (prefers-reduced-motion:reduce){.tc-top svg,.tc-t,.tc-line::after{transition:none}}
+/* Blog: cabecera con botón y tres tarjetas de artículo */
+.blog{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--sec)}
+.blog-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(28px,3vw,44px)}
+.blog-head h2{margin:0;max-width:16em;text-wrap:balance;color:var(--ink);font-size:clamp(28px,2.6vw,42px);line-height:1.08;letter-spacing:-.03em;font-weight:500}
+.blog-head p{margin:10px 0 0;color:#555;font-size:clamp(16px,1.3vw,20px);letter-spacing:-.01em}
+.blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,56px)}
+.post{display:block;color:var(--ink)}
+.post figure{margin:0;aspect-ratio:1.28;border-radius:6px;overflow:hidden;background:var(--panel)}
+.post img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.post:hover img{transform:scale(1.04)}
+.post small{display:block;margin:22px 0 0;font-size:13px;letter-spacing:.04em;color:var(--red)}
+.post h3{margin:10px 0 0;font-size:clamp(18px,1.45vw,22px);font-weight:500;letter-spacing:-.02em;line-height:1.25;text-wrap:pretty;transition:color .2s}
+.post:hover h3{color:var(--red)}
+@media (max-width:860px){.blog-head{flex-direction:column;align-items:flex-start}.blog-grid{grid-template-columns:1fr}}
+
+
+/* ---------- Blog ---------- */
+.bh{max-width:1240px;margin:0 auto;padding:clamp(120px,11vw,160px) var(--gutter) 0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,4vw,64px);align-items:end}
+.bh .crumb{font-size:13px;color:#7a8088;margin-bottom:18px}.bh .crumb a:hover{color:var(--red)}
+.bh h1{margin:0;font-size:clamp(40px,4.6vw,72px);line-height:1;letter-spacing:-.04em;font-weight:500}
+.bh p{margin:0;max-width:30em;font-size:clamp(15px,1.15vw,18px);line-height:1.55;color:#555}
+.bfind{max-width:1240px;margin:clamp(28px,3vw,44px) auto 0;padding:0 var(--gutter)}
+.bfind-in{padding:clamp(22px,2.6vw,36px) clamp(22px,3vw,44px);background:var(--ink);color:#fff;border-radius:24px}
+.bsearch{display:flex;align-items:center;gap:14px;padding:6px 0 14px;border-bottom:1.5px solid rgba(255,255,255,.25);transition:border-color .25s}
+.bsearch:focus-within{border-color:#ff4d4d}
+.bsearch svg{width:20px;height:20px;flex:none;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round}
+.bsearch input{flex:1;min-width:0;border:0;background:transparent;color:#fff;font:inherit;font-size:clamp(16px,1.3vw,19px);letter-spacing:-.02em;padding:6px 0}
+.bsearch input::placeholder{color:rgba(255,255,255,.45)}
+.bsearch input:focus{outline:none}
+.bsearch kbd{flex:none;display:grid;place-items:center;width:26px;height:26px;border:1px solid rgba(255,255,255,.3);border-radius:6px;font:500 13px "Google Sans Flex",Arial,sans-serif;color:rgba(255,255,255,.6)}
+/* tipo de contenido: índice tipográfico con el número arriba */
+.btypes{display:flex;flex-wrap:wrap;gap:6px clamp(18px,2.4vw,34px);margin-top:clamp(20px,2.4vw,30px)}
+.btypes button{position:relative;display:inline-flex;align-items:flex-start;gap:3px;padding:0 0 6px;border:0;background:none;cursor:pointer;font:inherit;color:rgba(255,255,255,.4);transition:color .25s}
+.btypes button span{font-size:clamp(17px,1.4vw,21px);font-weight:500;letter-spacing:-.035em;line-height:1}
+.btypes button sup{font-size:11px;font-weight:600;color:#ff4d4d;line-height:1;margin-top:2px}
+.btypes button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#ff4d4d;transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.btypes button:hover:not(:disabled){color:rgba(255,255,255,.75)}
+.btypes button[aria-selected="true"]{color:#fff}.btypes button[aria-selected="true"]::after{transform:scaleX(1)}
+.btypes button:disabled{cursor:default;color:rgba(255,255,255,.18)}.btypes button:disabled sup{color:rgba(255,255,255,.25)}
+.btypes em{position:absolute;left:0;top:calc(100% + 2px);font-style:normal;font-size:11px;letter-spacing:.04em;color:rgba(255,255,255,.4);white-space:nowrap}
+.bfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;margin-top:clamp(26px,2.8vw,38px);padding-top:16px;border-top:1px solid rgba(255,255,255,.14)}
+.btabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px}
+.bk{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-right:4px}
+.btabs button{position:relative;padding:4px 0;border:0;background:none;cursor:pointer;font:inherit;font-size:14.5px;color:rgba(255,255,255,.6);transition:color .2s}
+.btabs button::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:transparent;border:1.5px solid rgba(255,255,255,.4);vertical-align:1px;transition:background .2s,border-color .2s}
+.btabs button:hover{color:#fff}
+.btabs button[aria-selected="true"]{color:#fff}.btabs button[aria-selected="true"]::before{background:#ff4d4d;border-color:#ff4d4d}
+.bmeta{display:flex;align-items:center;gap:22px;font-size:14px;color:rgba(255,255,255,.6)}
+.bp small b{font-weight:600}
+.bgrid{margin-top:clamp(28px,3vw,44px)}
+.bchips{display:flex;flex-wrap:wrap;gap:8px}
+.bchips:not(:empty){margin-top:16px}
+.bfoot{flex-wrap:nowrap}.btabs{flex:1;min-width:0}.bmeta{flex:none}
+@media (max-width:900px){.bfoot{flex-wrap:wrap}}
+.bchip{display:inline-flex;align-items:center;gap:10px;height:32px;padding:0 6px 0 14px;border-radius:10px;background:#fff;color:var(--ink);font-size:14px;font-weight:500;animation:bchip .35s cubic-bezier(.34,1.5,.64,1)}
+.bchip button{display:grid;place-items:center;width:22px;height:22px;border:0;border-radius:7px;background:var(--panel);color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.bchip button:hover{background:var(--red);color:#fff}
+.bchip svg{width:10px;height:10px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@keyframes bchip{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.bsort{display:inline-flex;align-items:center;gap:10px}
+.bsort .qdd{position:relative;display:inline-block}
+.bsort .qdd-b{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14.5px;color:#fff;background:none;border:0;border-bottom:2px solid #ff4d4d;padding:0 2px 2px;cursor:pointer}
+.bsort .qdd-b i{width:7px;height:7px;border-right:2px solid #ff4d4d;border-bottom:2px solid #ff4d4d;transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+.bsort .qdd.open .qdd-b i{transform:translateY(1px) rotate(-135deg)}
+.bsort .qdd-l{position:absolute;right:-10px;top:calc(100% + 10px);z-index:30;min-width:200px;margin:0;padding:8px;list-style:none;background:#fff;border-radius:16px;box-shadow:0 22px 50px -16px rgba(0,0,0,.4);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .25s,visibility 0s .25s}
+.bsort .qdd.open .qdd-l{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.bsort .qdd-l li{padding:9px 12px;border-radius:10px;font-size:15px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.bsort .qdd-l li:hover,.bsort .qdd-l li:focus{background:#f3f4f6;outline:none}
+.bsort .qdd-l li[aria-selected="true"]{color:var(--red);font-weight:500}
+.bp mark{background:rgba(217,44,44,.15);color:inherit;padding:0 2px;border-radius:3px}
+.bgrid{max-width:1240px;margin:clamp(28px,3vw,44px) auto 0;padding:0 var(--gutter);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,48px) clamp(20px,3vw,40px)}
+.bp a{display:block;color:var(--ink)}
+.bp figure{margin:0;aspect-ratio:1.28;border-radius:6px;overflow:hidden;background:var(--panel)}
+.bp img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.bp a:hover img{transform:scale(1.04)}
+.bp small{display:block;margin:18px 0 0;font-size:13px;letter-spacing:.02em;color:var(--red)}
+.bp h2{margin:10px 0 0;font-size:clamp(18px,1.4vw,21px);font-weight:500;letter-spacing:-.02em;line-height:1.25;text-wrap:pretty;transition:color .2s}
+.bp p{margin:10px 0 0;font-size:14.5px;line-height:1.55;color:#6b7179;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bp-more{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;font-weight:500}
+.bp-more svg{width:14px;height:14px;transition:transform .25s}
+.bp a:hover h2{color:var(--red)}.bp a:hover .bp-more svg{transform:translateX(3px)}
+/* destacado: el más reciente ocupa toda la fila */
+.bp-feat{grid-column:1/-1}
+.bp-feat a{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.bp-feat figure{aspect-ratio:1.6}
+.bp-feat small{margin-top:0}
+.bp-feat h2{font-size:clamp(22px,1.9vw,30px);line-height:1.15;letter-spacing:-.03em}
+.bp-feat p{font-size:clamp(15px,1.15vw,17px);-webkit-line-clamp:4}
+.bp[hidden]{display:none}
+.bnone{display:none;max-width:1240px;margin:28px auto 0;padding:0 var(--gutter);color:#555}
+@media (max-width:900px){.bh{grid-template-columns:1fr}.bgrid{grid-template-columns:1fr 1fr}.bp-feat a{grid-template-columns:1fr}}
+@media (max-width:560px){.bgrid{grid-template-columns:1fr}}
+/* Enlace con flecha (como Text Arrow CTA): al pasar el ratón la flecha de la derecha se va, entra otra por la izquierda y la línea se rellena */
+.tcta{position:relative;display:inline-block;padding-bottom:8px;color:var(--ink);font-size:clamp(16px,1.2vw,18px);letter-spacing:-.02em;line-height:1}
+.tc-top{position:relative;display:flex;align-items:center;gap:10px}
+.tc-top svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.34,1.4,.64,1),opacity .3s}
+.tc-l{position:absolute;left:0;top:50%;transform:translateY(-50%) scale(0) rotate(-90deg);opacity:0}
+.tc-t{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.tc-line{position:absolute;left:0;right:0;bottom:0;height:1.5px;background:#c9cfd6;overflow:hidden}
+.tc-line::after{content:"";position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.65,0,.35,1)}
+.tcta:hover .tc-l,.tcta:focus-visible .tc-l{transform:translateY(-50%) scale(1) rotate(0);opacity:1}
+.tcta:hover .tc-t,.tcta:focus-visible .tc-t{transform:translateX(26px)}
+.tcta:hover .tc-r,.tcta:focus-visible .tc-r{transform:scale(0) rotate(90deg);opacity:0}
+.tcta:hover .tc-line::after,.tcta:focus-visible .tc-line::after{transform:scaleX(1)}
+.tcta:focus-visible{outline:none}
+@media (prefers-reduced-motion:reduce){.tc-top svg,.tc-t,.tc-line::after{transition:none}}
+
+/* ---------- Artículo ---------- */
+.ah{max-width:1040px;margin:0 auto;padding:clamp(120px,11vw,160px) var(--gutter) 0}
+.ah .crumb{font-size:13px;color:#7a8088;margin-bottom:22px}.ah .crumb a:hover{color:var(--red)}
+.ah-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:#6b7179}
+.ah-meta b{font-weight:600;color:var(--red)}
+.ah h1{margin:14px 0 0;max-width:22em;font-size:clamp(28px,2.8vw,42px);line-height:1.06;letter-spacing:-.035em;font-weight:500;text-wrap:balance}
+.ah-lead{margin:18px 0 0;max-width:42em;font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:#454545}
+.a-cover{max-width:1040px;margin:clamp(24px,2.6vw,36px) auto 0;padding:0 var(--gutter)}
+.a-cover img{display:block;width:100%;height:auto;aspect-ratio:2.6;object-fit:cover;border-radius:16px}
+.a-cover figcaption{margin-top:8px;font-size:12px;color:#8a8a8a}.a-cover figcaption a{text-decoration:underline}
+.ab{max-width:1240px;margin:clamp(40px,4.4vw,64px) auto 0;padding:0 var(--gutter);display:grid;grid-template-columns:minmax(0,260px) minmax(0,720px);justify-content:center;gap:clamp(28px,5vw,88px)}
+.toc{position:sticky;top:110px;align-self:start;font-size:14px}
+.toc b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;color:#8a8a8a;margin-bottom:12px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1.5px solid var(--line)}
+.toc a{display:block;padding:7px 0 7px 14px;margin-left:-1.5px;border-left:1.5px solid transparent;color:#6b7179;line-height:1.35;transition:color .2s,border-color .2s}
+.toc a{position:relative}
+.toc a::before{content:"";position:absolute;left:-1.5px;top:0;width:2.5px;height:100%;background:var(--red);transform:scaleY(var(--p,0));transform-origin:top;transition:transform .15s linear}
+.toc a:hover{color:var(--ink)}
+.toc a.done{color:var(--ink)}
+.toc a.on{color:var(--red);font-weight:500;background:linear-gradient(90deg,rgba(217,44,44,.08),rgba(217,44,44,0))}
+.prose{font-size:16.5px;line-height:1.75;color:#2a2a2a}
+.prose h2{margin:2.2em 0 .6em;font-size:clamp(22px,1.9vw,28px);line-height:1.2;letter-spacing:-.025em;font-weight:500;color:var(--ink);scroll-margin-top:110px}
+.prose h2:first-child{margin-top:0}
+.prose h3{margin:1.6em 0 .4em;font-size:19px;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+.prose p{margin:0 0 1.1em}
+.prose ul,.prose ol{margin:0 0 1.2em;padding-left:1.2em}.prose li{margin:.35em 0}.prose li::marker{color:var(--red)}
+.prose strong,.prose b{font-weight:600;color:var(--ink)}
+.prose a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
+.prose blockquote{margin:1.6em 0;padding:4px 0 4px 20px;border-left:3px solid var(--red);font-size:19px;color:var(--ink)}
+.tbl{margin:1.4em 0 1.8em;overflow-x:auto}
+.prose table{width:100%;min-width:560px;border-collapse:collapse;font-size:15px;line-height:1.5}
+.prose th,.prose td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.prose thead th{font-weight:600;color:var(--ink);border-bottom:2px solid var(--ink)}
+.prose tbody tr:nth-child(odd){background:#f7f8fa}
+.a-end{margin-top:2.4em;padding:22px 24px;border-radius:14px;background:var(--panel);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
+.a-end p{margin:0;font-size:15px;line-height:1.5;color:#454545;max-width:28em}.a-end b{display:block;font-size:17px;color:var(--ink);margin-bottom:2px}
+.rel{max-width:1240px;margin:var(--sec) auto 0;padding:0 var(--gutter)}
+.rel h2{margin:0 0 clamp(16px,1.8vw,24px);font-size:clamp(20px,1.6vw,24px);line-height:1.08;letter-spacing:-.03em;font-weight:500}
+.rel .bgrid{padding:0;margin:0}
+.toc .toc-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 22px;padding:0;border:0;font-size:14px;font-weight:500;color:var(--ink);transition:color .2s}
+.toc .toc-back::before{display:none}.toc-back svg{width:14px;height:14px;flex:none;transition:transform .25s}.toc .toc-back:hover{color:var(--red)}.toc-back:hover svg{transform:translateX(-3px)}
+.share{margin-top:24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.share>span{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#8a8a8a}
+.toc ol{max-height:calc(100vh - 330px);overflow:auto;scrollbar-width:thin}
+.share .shr-m{left:0;right:auto;transform-origin:bottom left}
+.ah-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.a-end-r{display:flex;align-items:center;gap:22px}
+.shr{position:relative}
+.shr-b{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:1px solid #d6dbe1;border-radius:10px;background:#fff;cursor:pointer;font:inherit;font-size:14px;color:var(--ink);transition:border-color .2s,background .2s}
+.shr-b:hover,.shr.open .shr-b{border-color:var(--ink)}
+.shr-b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.shr-m{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:230px;padding:8px;border-radius:16px;background:#fff;box-shadow:0 22px 50px -16px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.04);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top right;transition:opacity .2s,transform .25s,visibility 0s .25s}
+.shr-up .shr-m{top:auto;bottom:calc(100% + 8px);transform-origin:bottom right}
+.shr.open .shr-m{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.shr-m b{display:block;padding:6px 10px 8px;font-size:12.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#8a8a8a}
+.shr-m a,.shr-m button{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border:0;border-radius:10px;background:none;cursor:pointer;font:inherit;font-size:15px;color:var(--ink);text-align:left}
+.shr-m a:hover,.shr-m button:hover,.shr-m a:focus-visible,.shr-m button:focus-visible{background:#f3f4f6;outline:none}
+.shr-m i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--panel);font-style:normal;font-size:13px;font-weight:700;color:var(--ink)}
+.shr-m i svg{width:16px;height:16px}.shr-m i.bi{background:#fff;box-shadow:0 0 0 1px #e6e9ed}.shr-m i.bi svg{fill:var(--bc)}.shr-m i svg.ln{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.shr.open .shr-m a,.shr.open .shr-m button{animation:shr-in .3s cubic-bezier(.2,.7,.2,1) both}
+.shr.open .shr-m [data-s]:nth-of-type(1){animation-delay:0.00s}.shr.open .shr-m [data-s]:nth-of-type(2){animation-delay:0.03s}.shr.open .shr-m [data-s]:nth-of-type(3){animation-delay:0.06s}.shr.open .shr-m [data-s]:nth-of-type(4){animation-delay:0.09s}.shr.open .shr-m [data-s]:nth-of-type(5){animation-delay:0.12s}.shr.open .shr-m [data-s]:nth-of-type(6){animation-delay:0.15s}.shr.open .shr-m [data-s]:nth-of-type(7){animation-delay:0.18s}.shr.open .shr-m [data-s]:nth-of-type(8){animation-delay:0.21s}
+@keyframes shr-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.shr-ok{position:fixed;left:50%;bottom:28px;z-index:80;transform:translate(-50%,20px);padding:10px 16px;border-radius:10px;background:var(--ink);color:#fff;font-size:14px;opacity:0;transition:opacity .25s,transform .3s}
+.shr-ok.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){.ab{grid-template-columns:1fr}.toc{position:static}.a-cover img{aspect-ratio:1.5}}
+/* llamada final */
+.fp-cta{margin:clamp(56px,6vw,96px) var(--gutter) var(--gutter);padding:clamp(40px,5vw,80px) clamp(28px,5vw,80px);border-radius:24px;background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:28px;align-items:end}
+.fp-cta h2{margin:0;font-size:clamp(30px,3vw,48px);line-height:1.05;letter-spacing:-.03em;font-weight:500}
+.fp-cta p{margin:14px 0 0;font-size:clamp(16px,1.2vw,19px);line-height:1.5;opacity:.92;max-width:34em}
+.fp-btns{display:flex;flex-wrap:wrap;gap:12px}
+.fp-b{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 24px;border-radius:32px;font-size:16px;font-weight:500;transition:transform .25s,background .2s}
+.fp-b:hover{transform:translateY(-2px)}
+.fp-b svg{width:16px;height:16px}
+.fp-b-w{background:#fff;color:var(--ink)}
+.fp-b-wa{background:#25d366;color:#fff}
+@media (max-width:860px){.fp-head,.fcat,.fp-cta{grid-template-columns:1fr}.fp-search{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){.fq,.fq-x,.fq-a{transition:none}}
+
+/* ---------- Pie de página ---------- */
+.ft{background:#000;color:#fff;padding:clamp(48px,5vw,72px) 0 30px}
+.ft-in{max-width:1500px;margin:0 auto;padding:0 clamp(20px,9vw,200px)}
+.ft-cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:clamp(36px,4vw,52px)}
+.ft-logo{display:block;height:50px;width:auto}
+.ft-lema{margin:clamp(28px,3vw,40px) 0 0;font-size:clamp(22px,1.7vw,28px);font-weight:500;letter-spacing:-.03em}
+.ft-desc{margin:14px 0 0;max-width:22em;font-size:clamp(15px,1.1vw,18px);line-height:1.6;color:#e9e9e9}
+.ft-soc{list-style:none;display:flex;flex-wrap:wrap;gap:13px;margin:28px 0 0;padding:0}
+.ft .ft-soc a{display:grid;margin:0;place-items:center;width:52px;height:52px;border-radius:50%;border:1.5px solid #fff;color:#fff;transition:background .25s,color .25s,transform .3s cubic-bezier(.2,.7,.2,1)}
+.ft-soc svg{width:21px;height:21px;fill:currentColor}
+.ft .ft-soc a:hover{background:#fff;color:#000;transform:translateY(-3px)}
+.ft h4{margin:12px 0 26px;font-size:15px;font-weight:500;letter-spacing:-.01em;text-transform:uppercase;color:#8a8a8a}
+.ft-cols a{display:block;width:max-content;max-width:100%;margin-bottom:14px;font-size:clamp(15px,1.05vw,18px);letter-spacing:-.015em;color:#fff;transition:color .2s}
+.ft-cols a:hover{color:#ff4d4d}
+.ft-base{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;padding-top:26px;border-top:1px solid rgba(255,255,255,.22);font-size:clamp(15px,1.05vw,18px)}
+.ft-legal{display:flex;flex-wrap:wrap;gap:6px 22px}
+.ft-legal a{font-size:14px;color:#cfcfcf;transition:color .2s}.ft-legal a:hover{color:#fff}
+@media (max-width:900px){.ft-cols{grid-template-columns:1fr 1fr}.ft-cols>div:first-child{grid-column:1/-1}}
+@media (max-width:520px){.ft-cols{grid-template-columns:1fr}}
+/* Botones de la barra con el mismo efecto que «Agenda una llamada»: el círculo blanco crece y la flecha se renueva */
+.nbtn{position:relative;display:inline-flex;align-items:center;overflow:hidden;isolation:isolate;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.nbtn .nb-b{position:absolute;top:4px;bottom:4px;right:4px;border-radius:100px;transition:left .6s cubic-bezier(.65,0,.35,1)}
+.nbtn .nb-t{position:relative;z-index:1;transition:color .45s cubic-bezier(.65,0,.35,1)}
+.nbtn .nb-a{position:absolute;z-index:2;top:50%;overflow:hidden}
+.nbtn .nb-a svg{position:absolute;top:0;left:0;width:100%;height:100%;transition:transform .5s cubic-bezier(.65,0,.35,1)}
+.nbtn .nb-a svg+svg{left:-100%}
+.nbtn:hover .nb-a svg,.nbtn:focus-visible .nb-a svg{transform:translateX(100%)}
+/* Contáctanos (rojo): círculo blanco con flecha roja; al pasar el ratón el blanco llena el botón y el texto pasa a rojo */
+.nbtn.nb-red{height:42px;padding:0 46px 0 18px;border-radius:32px;background:var(--red);color:#fff;font-size:14.5px;font-weight:500;letter-spacing:-.01em}
+.nbtn.nb-red .nb-b{left:calc(100% - 38px);background:#fff}
+.nbtn.nb-red .nb-a{right:15px;width:12px;height:12px;margin-top:-6px;color:var(--red)}
+.nbtn.nb-red:hover .nb-b,.nbtn.nb-red:focus-visible .nb-b{left:4px}
+.nbtn.nb-red:hover .nb-t,.nbtn.nb-red:focus-visible .nb-t{color:var(--red)}
+.nbtn.nb-sm{height:38px;padding:0 42px 0 15px;font-size:14px}
+.nbtn.nb-sm .nb-b{left:calc(100% - 34px)}
+.nbtn.nb-sm .nb-a{right:13px}
+/* Agenda una llamada (negro) en el menú de la barra flotante */
+.nbtn.nb-ink{height:42px;padding:0 46px 0 16px;border-radius:32px;background:var(--ink);color:#fff;font-size:14px;font-weight:500}
+.nbtn.nb-ink .nb-b{left:calc(100% - 38px);background:#fff}
+.nbtn.nb-ink .nb-a{right:15px;width:12px;height:12px;margin-top:-6px;color:var(--ink)}
+.nbtn.nb-ink:hover .nb-b,.nbtn.nb-ink:focus-visible .nb-b{left:4px}
+.nbtn.nb-ink:hover .nb-t,.nbtn.nb-ink:focus-visible .nb-t{color:var(--ink)}
+.nbtn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.nv-cta.nbtn:hover,.pn-cta.nbtn:hover{background:var(--red)}
+/* Botón Login (contorno negro, se rellena al pasar el cursor) */
+.nv-acts{display:flex;align-items:center;gap:8px}
+.nbtn.nb-line{height:42px;padding:0 46px 0 16px;border-radius:32px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);font-size:14px;font-weight:500;letter-spacing:-.01em}
+.nbtn.nb-line .nb-b{left:calc(100% - 38px);background:var(--ink)}
+.nbtn.nb-line .nb-a{right:15px;width:12px;height:12px;margin-top:-6px;color:#fff}
+.nbtn.nb-line.nb-sm{height:38px;padding:0 42px 0 15px}
+.nbtn.nb-line.nb-sm .nb-b{left:calc(100% - 34px)}
+.nbtn.nb-line.nb-sm .nb-a{right:13px}
+.nbtn.nb-line:hover .nb-b,.nbtn.nb-line:focus-visible .nb-b{left:4px}
+.nbtn.nb-line:hover .nb-t,.nbtn.nb-line:focus-visible .nb-t{color:#fff}
+.pn-r .pn-login{margin-left:4px}
+.pn-cta-row .pn-lm{display:none}
+/* pn-wide: la pastilla crece para que quepa Login */
+@media (min-width:601px){html.pn-on .pn{width:min(580px,calc(100% - 32px))}html.pn-on .pn.open{width:min(620px,calc(100% - 32px))}}
+@media (max-width:1100px){.nv-right .nv-login{display:none}.nv-links .nv-lm{margin-top:6px;font-size:14px;letter-spacing:-.01em;padding:0 46px 0 16px}}
+@media (min-width:1101px){.nv-links .nv-lm{display:none}}
+@media (max-width:600px){.pn-r .pn-login{display:none}.pn-cta-row .pn-lm{display:inline-flex}}
+/* nv-flow: logo, enlaces y botones en fila, sin taparse */
+.nv-acts{gap:4px}
+.pn-r .pn-login{margin-left:0}
+@media (min-width:1101px){
+  .nv-in{justify-content:space-between;gap:20px}
+  .nv-logo{position:static;transform:none;flex:none}
+  .nv-links{flex:1 1 auto;justify-content:center;min-width:0}
+  .nv-right{position:static;transform:none;gap:14px;flex:none}
+}
+@media (min-width:1101px) and (max-width:1320px){.nv-links{gap:18px}.nv-links>a{font-size:14.5px}}
+
+@media (prefers-reduced-motion:reduce){.nbtn .nb-b,.nbtn .nb-t,.nbtn .nb-a svg{transition:none}}
+/* toda zona pulsable muestra la mano */
+button:not(:disabled),[type=submit],select,label.nl-chk,label.chk,.qdd-b,[role=tab],[role=option],[role=menuitem]{cursor:pointer}
+/* ===== Ajustes para móvil ===== */
+@media (max-width:600px){
+  html.pn-on .pn,html.pn-on .pn.open{width:calc(100% - 24px)}
+  .pn-r .pn-cta{display:none}
+  .pn-top{padding:0 6px 0 14px}
+  .wa-fab{width:52px;height:52px;right:14px;bottom:14px}
+  /* newsletter: el botón baja debajo del correo */
+  .nl-row{flex-wrap:wrap;border-radius:18px;padding:8px}
+  .nl-row input{flex:1 1 100%;height:46px}
+  .nl-row .qcall{width:100%;justify-content:center}
+  .nlh-in,.rn-in{padding:24px 20px}
+  /* «Lo que cubrimos»: dibujo arriba, texto debajo, sin recortes */
+  .sv-cover .cv,.sv-cover .cv:nth-child(n+4){aspect-ratio:auto;display:block;min-height:0;padding:12px 16px 18px}
+  .cv-ill{position:relative!important;left:auto!important;top:auto!important;transform:none!important;display:block;width:86%!important;max-width:280px!important;margin:4px auto 10px}
+  .cv-m{display:block!important;margin:8px 0 0;color:#555;font-size:14.5px;line-height:1.5}
+  .cv-hv{display:none!important}
+  /* blog: filtros en varias líneas */
+  .bfoot{flex-wrap:wrap!important}
+  .btabs{flex:1 1 100%!important;gap:4px 16px!important}
+  .bmeta{flex:1 1 100%!important;justify-content:space-between}
+  .btypes{gap:6px 16px}
+  /* páginas de país: más sombra bajo el texto */
+  .ph{min-height:0;height:auto!important;padding:20px 20px 24px;gap:120px}
+  .ph::after{background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.15) 30%,rgba(0,0,0,.72) 62%,rgba(0,0,0,.85) 100%)!important}
+  .ph-top{flex-direction:column;align-items:flex-start;gap:10px}
+  .ph h1{font-size:44px}
+  /* revista: portada dentro de la pantalla */
+  .cover{max-width:250px;transform:rotate(-2deg)}
+  .cv-stamp{right:-6px}
+  /* títulos grandes un poco más contenidos */
+  .sx-hero h1,.bh h1,.rh h1,.fp h1,.in-hero h1,.ct h1,.pz h1{font-size:38px}
+  .sv-red h1,.nh h1{font-size:36px}
+  /* tablas y filas anchas: desplazamiento lateral solo dentro de su caja */
+  .cmp-wrap,.tbl{-webkit-overflow-scrolling:touch}
+}
+</style>
+</head>
+<body>
+<!-- Pantalla de carga: el logo se llena de tinta mientras «trabaja» (una vez por sesión, al entrar o recargar) -->
+<style>
+html.ink-on body{overflow:hidden}
+.inkov{position:fixed;inset:0;z-index:10001;background:#fff;display:grid;place-items:center;transition:opacity .45s ease,visibility 0s .45s}
+.inkov.out{opacity:0;visibility:hidden}
+html.ink-on #n8n-chat,html.ink-on .wa-fab,html.ink-on .cha{visibility:hidden}
+.ink-box{display:flex;flex-direction:column;align-items:center;gap:26px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.inkov.out .ink-box{transform:scale(1.05)}
+.ink{position:relative;width:min(420px,72vw);aspect-ratio:1181/200;overflow:hidden}
+.ink img{position:absolute;left:0;bottom:0;width:100%;height:auto;display:block}
+.ink-base{opacity:.09;filter:grayscale(1)}
+/* el llenado (mismo look de antes, pero movido por CSS para que no se trabe mientras carga la página) */
+.ink-liq{position:absolute;inset:0;overflow:hidden;transform:translateY(100%);will-change:transform;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='10' viewBox='0 0 60 10'%3E%3Cpath d='M0 6 C10 0 20 0 30 6 S50 12 60 6 V10 H0Z'/%3E%3C/svg%3E") 0 0/60px 10px repeat-x,linear-gradient(#000,#000) 0 9px/100% calc(100% - 9px) no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='10' viewBox='0 0 60 10'%3E%3Cpath d='M0 6 C10 0 20 0 30 6 S50 12 60 6 V10 H0Z'/%3E%3C/svg%3E") 0 0/60px 10px repeat-x,linear-gradient(#000,#000) 0 9px/100% calc(100% - 9px) no-repeat;
+  animation:inkUp var(--d,3500ms) cubic-bezier(.4,.05,.55,.95) forwards,inkWave .9s linear infinite}
+.ink-liq img{transform:translateY(-100%);will-change:transform;animation:inkDn var(--d,3500ms) cubic-bezier(.4,.05,.55,.95) forwards}
+@keyframes inkWave{to{-webkit-mask-position:60px 0,0 9px;mask-position:60px 0,0 9px}}
+@keyframes inkUp{to{transform:none}}
+@keyframes inkDn{to{transform:none}}
+.ink-st{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font:500 15px/1 "Google Sans Flex",Arial,sans-serif;letter-spacing:-.01em;color:#454545;min-height:20px}
+.ink-st b{font-weight:600;color:#d92c2c;font-variant-numeric:tabular-nums;font-size:13px}
+.ink-lb{display:inline-grid;justify-items:center}
+.ink-lb em{grid-area:1/1;font-style:normal;opacity:0;animation:lbShow .7s linear both}
+.ink-lb em:nth-child(2){animation-delay:.7s}.ink-lb em:nth-child(3){animation-delay:1.4s}.ink-lb em:nth-child(4){animation-delay:2.1s}.ink-lb em:nth-child(5){animation-delay:2.8s}
+.ink-lb em:nth-child(6){animation:lbLast .3s 3.5s linear both}
+@keyframes lbShow{0%{opacity:0;transform:translateY(5px)}14%,86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-3px)}}
+@keyframes lbLast{0%{opacity:0;transform:translateY(5px)}50%,100%{opacity:1;transform:none}}
+.ink-bar{width:min(420px,72vw);height:3px;border-radius:3px;background:#eef0f3;overflow:hidden;margin-top:-12px}
+.ink-bar i{display:block;height:100%;width:100%;background:#d92c2c;transform:scaleX(0);transform-origin:0 50%;animation:inkUp var(--d,3500ms) cubic-bezier(.4,.05,.55,.95) forwards}
+/* toda zona pulsable muestra la mano */
+button:not(:disabled),[type=submit],select,label.nl-chk,label.chk,.qdd-b,[role=tab],[role=option],[role=menuitem]{cursor:pointer}
+</style>
+<script>
+(() => {
+  try {
+    const h = document.documentElement, nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+    const ext = !document.referrer || new URL(document.referrer).host !== location.host;
+    let seen = false; try { seen = sessionStorage.getItem('im-intro') === '1'; } catch(e){}
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !(nav === 'reload' || (ext && !seen))) return;
+    let lang = 'es'; try { lang = localStorage.getItem('im-lang') || 'es'; } catch(e){}
+    const T = {es:['Reclutando talento…','Contratando a tu equipo…','Calculando la nómina…','Tramitando visas…','Abriendo tu empresa…','Todo listo'],
+               en:['Recruiting talent…','Hiring your team…','Running payroll…','Processing visas…','Opening your company…','All set'],
+               pt:['Recrutando talentos…','Contratando sua equipe…','Calculando a folha…','Tramitando vistos…','Abrindo sua empresa…','Tudo pronto'],
+               fr:['Recrutement des talents…','Embauche de votre équipe…','Calcul de la paie…','Traitement des visas…','Création de votre société…','Tout est prêt']}[lang] || [];
+    const D = 3500;
+    h.classList.add('ink-on');
+    const ov = document.createElement('div'); ov.className = 'inkov'; ov.setAttribute('aria-hidden', 'true'); ov.style.setProperty('--d', D + 'ms');
+    ov.innerHTML = '<div class="ink-box"><div class="ink"><img class="ink-base" src="img/logo-color.png" alt=""><div class="ink-liq"><img src="img/logo-color.png" alt=""></div></div><div class="ink-bar"><i></i></div><div class="ink-st"><b>0%</b><span class="ink-lb">' + T.map(x => '<em>' + x + '</em>').join('') + '</span></div></div>';
+    const put = () => document.body.appendChild(ov);
+    document.body ? put() : addEventListener('DOMContentLoaded', put);
+    const pct = ov.querySelector('.ink-st b'), liq = ov.querySelector('.ink-liq'), t0 = performance.now();
+    const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+    // todo lo que se mueve va por CSS (no se traba aunque la página esté cargando); aquí solo el % y el cierre
+    const prog = () => { const a = liq.getAnimations && liq.getAnimations()[0]; return a && a.currentTime != null ? a.currentTime / D : (performance.now() - t0) / D; };
+    let closed = false;
+    const close = () => { if (closed) return; closed = true; ov.classList.add('out'); h.classList.remove('ink-on'); try { sessionStorage.setItem('im-intro', '1'); } catch(e){} setTimeout(() => ov.remove(), 500); };
+    const fill = () => { const m = getComputedStyle(liq).transform, H = liq.offsetHeight; if (!H || !m || m === 'none') return 1; const ty = +m.split(',')[5].replace(')', ''); return Math.min(1, Math.max(0, 1 - ty / H)); };
+    const tick = () => { const t = Math.min(1, Math.max(0, prog())); pct.textContent = Math.round(fill() * 100) + '%'; if (t < 1) setTimeout(tick, 40); else setTimeout(close, 650); };
+    tick(); setTimeout(close, D + 2500);
+  } catch(e){}
+})();
+</script>
+
+
+<header class="nv" id="nv">
+  <div class="nv-in">
+    <a class="nv-logo" href="index.html" aria-label="Intermediano"><img src="img/logo-color.png" alt="Intermediano" width="236" height="40"></a>
+    <nav class="nv-links" id="nv-links" aria-label="Principal">
+      <a href="servicios.html" data-menu="servicios" aria-haspopup="true" aria-expanded="false" aria-controls="mega-servicios" data-i18n="nv_svc">Servicios</a>
+      <a href="paises.html" data-menu="paises" aria-haspopup="true" aria-expanded="false" aria-controls="mega-paises" data-i18n="nv_where">Dónde estamos</a>
+      <a href="nosotros.html" data-i18n="nv_about">Nosotros</a>
+      <a href="articulos.html" data-menu="articulos" aria-haspopup="true" aria-expanded="false" aria-controls="mega-articulos" data-i18n="nv_ins" aria-current="page">Insights</a>
+      <a href="preguntas-frecuentes.html" data-i18n="nv_faq">FAQ</a>
+      <a href="https://recruitment.intermediano.com/job-openings" target="_blank" rel="noopener" data-i18n="nv_jobs">Empleo</a>
+      <div class="nv-acts"><a class="nv-cta nbtn nb-red" href="contacto.html"><i class="nb-b" aria-hidden="true"></i><span class="nb-t" data-i18n="nv_cta">Contáctanos</span><span class="nb-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="nv-lm nbtn nb-line" href="acceso.html"><i class="nb-b" aria-hidden="true"></i><span class="nb-t" data-i18n="nv_login">Login</span><span class="nb-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </nav>
+    <div class="nv-right">
+      <div class="lsel">
+        <button type="button" class="lsel-b" aria-haspopup="true" aria-expanded="false"><svg class="lsel-g" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>ES</span></button>
+        <ul class="lsel-l">
+          <li><a href="#" lang="en" hreflang="en"><img src="img/flags/us.svg" alt=""><span><b>United States</b> – English</span><svg class="lsel-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="#" lang="es" hreflang="es" aria-current="true"><svg class="lsel-g" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span><b>América Latina</b> – Español</span><svg class="lsel-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="#" lang="fr" hreflang="fr"><img src="img/flags/ca.svg" alt=""><span><b>Canada</b> – Français</span><svg class="lsel-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="#" lang="pt" hreflang="pt"><img src="img/flags/br.svg" alt=""><span><b>Brasil</b> – Português</span><svg class="lsel-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+        </ul>
+      </div>
+      <a class="nv-cta nbtn nb-red" href="contacto.html"><i class="nb-b" aria-hidden="true"></i><span class="nb-t" data-i18n="nv_cta">Contáctanos</span><span class="nb-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="nv-login nbtn nb-line" href="acceso.html"><i class="nb-b" aria-hidden="true"></i><span class="nb-t" data-i18n="nv_login">Login</span><span class="nb-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+      <button type="button" class="nv-menu" aria-expanded="false" aria-controls="nv-links"><span data-i18n="nv_menu">Menú</span><i aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="pn-backdrop" aria-hidden="true"></div>
+<div class="pn" id="pn">
+  <div class="pn-top"><a class="pn-logo" href="index.html" aria-label="Intermediano"><img src="img/logo-color.png" alt="" width="236" height="40"></a>
+    <div class="pn-r"><a class="pn-cta nbtn nb-red nb-sm" href="contacto.html"><i class="nb-b" aria-hidden="true"></i><span class="nb-t">Contáctanos</span><span class="nb-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="pn-login nbtn nb-line nb-sm" href="acceso.html"><i class="nb-b" aria-hidden="true"></i><span class="nb-t" data-i18n="nv_login">Login</span><span class="nb-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><button type="button" class="pn-btn" aria-expanded="false" aria-controls="pn-body"><span class="l1" data-i18n="nv_menu">Menú</span><span class="l2" data-i18n="pn_close">Cerrar</span><span class="pn-ic" aria-hidden="true"><i></i><i></i></span></button></div></div>
+  <div class="pn-body" id="pn-body"><div class="pn-in" role="navigation">
+    <ul class="pn-list">
+      <li style="--i:0"><button type="button" class="pn-it pn-acc" aria-expanded="false"><span data-i18n="nv_svc">Servicios</span><svg class="pn-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="pn-sub"><div class="pn-sub-in"><a href="eor.html" data-i18n="nv_s1">Employer of Record</a><a href="nomina.html" data-i18n="nv_s2">Outsourcing de nómina</a><a href="reclutamiento.html" data-i18n="nv_s3">Reclutamiento</a><a href="desarrollo-negocio.html" data-i18n="nv_s4">Desarrollo de negocio</a><a href="movilidad.html" data-i18n="nv_s5">Plataforma de movilidad</a><a class="pn-all" href="servicios.html" data-i18n="nv_svc_all">Ver todos los servicios →</a></div></div></li>
+      <li style="--i:1"><button type="button" class="pn-it pn-acc" aria-expanded="false"><span data-i18n="nv_where">Dónde estamos</span><svg class="pn-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="pn-sub"><div class="pn-sub-in pn-flags"><a href="pais-mexico.html"><img src="img/flags/mx.svg" alt=""><span data-cc="mx">México</span></a><a href="pais-brasil.html"><img src="img/flags/br.svg" alt=""><span data-cc="br">Brasil</span></a><a href="pais-canada.html"><img src="img/flags/ca.svg" alt=""><span data-cc="ca">Canadá</span></a><a href="pais-chile.html"><img src="img/flags/cl.svg" alt=""><span data-cc="cl">Chile</span></a><a href="pais-colombia.html"><img src="img/flags/co.svg" alt=""><span data-cc="co">Colombia</span></a><a href="pais-costa-rica.html"><img src="img/flags/cr.svg" alt=""><span data-cc="cr">Costa Rica</span></a><a href="pais-ecuador.html"><img src="img/flags/ec.svg" alt=""><span data-cc="ec">Ecuador</span></a><a href="pais-peru.html"><img src="img/flags/pe.svg" alt=""><span data-cc="pe">Perú</span></a><a href="pais-uruguay.html"><img src="img/flags/uy.svg" alt=""><span data-cc="uy">Uruguay</span></a><a href="pais-hong-kong.html"><img src="img/flags/hk.svg" alt=""><span data-cc="hk">Hong Kong</span></a><a class="pn-all" href="paises.html" data-i18n="nv_where_all">Ver el mapa completo →</a></div></div></li>
+      <li style="--i:2"><a class="pn-it" href="nosotros.html" data-i18n="nv_about">Nosotros</a></li>
+      <li style="--i:3"><button type="button" class="pn-it pn-acc" aria-expanded="false"><span data-i18n="nv_ins">Insights</span><svg class="pn-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="pn-sub"><div class="pn-sub-in"><a href="blog.html" data-i18n="nv_blog">Blog</a><a href="revistas.html" data-i18n="nv_mag">Revistas</a><a href="calculadora.html" data-i18n="nv_calc">Calculadora de costos</a><a class="pn-all" href="articulos.html" data-i18n="nv_ins_all">Ver todo Insights →</a></div></div></li>
+      <li style="--i:4"><a class="pn-it" href="preguntas-frecuentes.html" data-i18n="nv_faq">FAQ</a></li>
+      <li style="--i:5"><a class="pn-it" href="https://recruitment.intermediano.com/job-openings" target="_blank" rel="noopener" data-i18n="nv_jobs">Empleo</a></li>
+    </ul>
+    <div class="pn-cta-row" style="--i:5">
+      <a class="nbtn nb-ink" href="#agenda"><i class="nb-b" aria-hidden="true"></i><span class="nb-t" data-i18n="q_call">Agenda una llamada</span><span class="nb-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="pn-lm nbtn nb-line" href="acceso.html"><i class="nb-b" aria-hidden="true"></i><span class="nb-t" data-i18n="nv_login">Login</span><span class="nb-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="pn-b pn-b-wa" href="https://wa.me/5521968971176" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.5 5.8 1.5 7 0 12.6-5.6 12.6-12.5S23 3 16 3zm0 22.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.4 1.2 1.2-4.3-.3-.4a10.2 10.2 0 0 1-1.6-5.5C5.4 9.8 10.1 5.2 16 5.2s10.6 4.6 10.6 10.3S21.9 25.8 16 25.8zm5.8-7.6c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.7 3.2 1.3 3.2.9 3.8.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg></a>
+    </div>
+    <div class="pn-foot"><small data-i18n="pn_write">Escríbenos</small> <a href="mailto:info@intermediano.com">info@intermediano.com</a></div>
+  </div></div>
+</div>
+
+<div class="mega-backdrop" aria-hidden="true"></div>
+
+<div class="mega" id="mega-servicios" role="region">
+  <div class="mx">
+    <div><h3 class="mx-t" data-i18n="nv_svc">Servicios</h3><p class="mx-d" data-i18n="nv_svc_d">Del primer contrato a la última nómina.</p></div>
+    <div class="mx-r">
+      <div class="mx-list">
+        <a href="eor.html" data-i18n="nv_s1">Employer of Record</a>
+        <a href="nomina.html" data-i18n="nv_s2">Outsourcing de nómina</a>
+        <a href="reclutamiento.html" data-i18n="nv_s3">Reclutamiento</a>
+        <a href="desarrollo-negocio.html" data-i18n="nv_s4">Desarrollo de negocio</a>
+        <a href="movilidad.html" data-i18n="nv_s5">Plataforma de movilidad</a>
+      </div>
+      <a class="mx-all" href="servicios.html" data-i18n="nv_svc_all">Ver todos los servicios →</a>
+    </div>
+  </div>
+</div>
+
+<div class="mega" id="mega-paises" role="region">
+  <div class="mx">
+    <div><h3 class="mx-t" data-i18n="nv_where">Dónde estamos</h3><p class="mx-d" data-i18n="nv_where_d">Oficina propia en 10 países de América y Asia.</p></div>
+    <div class="mx-r">
+      <div class="mx-list mx-flags">
+        <a href="pais-mexico.html"><img src="img/flags/mx.svg" alt=""><span data-cc="mx">México</span></a>
+        <a href="pais-brasil.html"><img src="img/flags/br.svg" alt=""><span data-cc="br">Brasil</span></a>
+        <a href="pais-canada.html"><img src="img/flags/ca.svg" alt=""><span data-cc="ca">Canadá</span></a>
+        <a href="pais-chile.html"><img src="img/flags/cl.svg" alt=""><span data-cc="cl">Chile</span></a>
+        <a href="pais-colombia.html"><img src="img/flags/co.svg" alt=""><span data-cc="co">Colombia</span></a>
+        <a href="pais-costa-rica.html"><img src="img/flags/cr.svg" alt=""><span data-cc="cr">Costa Rica</span></a>
+        <a href="pais-ecuador.html"><img src="img/flags/ec.svg" alt=""><span data-cc="ec">Ecuador</span></a>
+        <a href="pais-peru.html"><img src="img/flags/pe.svg" alt=""><span data-cc="pe">Perú</span></a>
+        <a href="pais-uruguay.html"><img src="img/flags/uy.svg" alt=""><span data-cc="uy">Uruguay</span></a>
+        <a href="pais-hong-kong.html"><img src="img/flags/hk.svg" alt=""><span data-cc="hk">Hong Kong</span></a>
+      </div>
+      <a class="mx-all" href="paises.html" data-i18n="nv_where_all">Ver el mapa completo →</a>
+    </div>
+  </div>
+</div>
+
+<div class="mega" id="mega-articulos" role="region">
+  <div class="mx">
+    <div><h3 class="mx-t" data-i18n="nv_ins">Insights</h3><p class="mx-d" data-i18n="nv_ins_d">Guías, normativa, la revista mensual y la calculadora de costos.</p></div>
+    <div class="mx-r">
+      <div class="mx-list">
+        <a href="blog.html" data-i18n="nv_blog">Blog</a>
+        <a href="revistas.html" data-i18n="nv_mag">Revistas</a><a class="mx-calc" href="calculadora.html"><span data-i18n="nv_calc">Calculadora de costos</span><small data-i18n="nv_calc_d">Calcula el costo anual de contratar a una persona en otro país.</small></a>
+      </div>
+      <a class="mx-all" href="articulos.html" data-i18n="nv_ins_all">Ver todo Insights →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const hd = document.getElementById('nv');
+  const trigs = [...hd.querySelectorAll('[data-menu]')];
+  const panels = [...document.querySelectorAll('.mega')];
+  const wide = () => matchMedia('(min-width:1101px)').matches;
+  let timer;
+
+  // Desplegables: se abren al pasar el ratón o con el teclado
+  const show = k => {
+    clearTimeout(timer);
+    panels.forEach(p => p.classList.toggle('on', p.id === 'mega-' + k));
+    trigs.forEach(t => t.setAttribute('aria-expanded', t.dataset.menu === k));
+    document.body.classList.toggle('mega-open', !!k);
+  };
+  const close = () => { clearTimeout(timer); timer = setTimeout(() => show(null), 140); };
+  trigs.forEach(t => {
+    t.addEventListener('pointerenter', () => wide() && show(t.dataset.menu));
+    t.addEventListener('focus', () => wide() && show(t.dataset.menu));
+  });
+  hd.querySelectorAll('.nv-links>a:not([data-menu])').forEach(a => a.addEventListener('pointerenter', () => show(null)));
+  hd.addEventListener('pointerleave', close);
+  panels.forEach(p => { p.addEventListener('pointerenter', () => clearTimeout(timer)); p.addEventListener('pointerleave', close); });
+  document.querySelector('.mega-backdrop').addEventListener('pointerenter', close);   // con retardo: cruzar el hueco entre la barra y el desplegable ya no lo cierra
+  document.addEventListener('focusin', e => { if (!e.target.closest('[data-menu], .mega')) show(null); });
+
+  // Selector de idioma
+  const ls = hd.querySelector('.lsel'), lb = ls.querySelector('.lsel-b');
+  const setLang = o => { ls.classList.toggle('open', o); lb.setAttribute('aria-expanded', o); };
+  lb.addEventListener('click', e => { e.stopPropagation(); setLang(!ls.classList.contains('open')); });
+  document.addEventListener('click', e => { if (!ls.contains(e.target)) setLang(false); });
+
+  // Menú en pantallas estrechas
+  const mb = hd.querySelector('.nv-menu');
+  mb.addEventListener('click', () => { const o = hd.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    show(null); setLang(false); hd.classList.remove('open'); mb.setAttribute('aria-expanded', false);
+  });
+
+  // Pastilla flotante: aparece al bajar, cuando la barra de arriba ya no se ve
+  const pn = document.getElementById('pn'), pb = pn.querySelector('.pn-btn'), root = document.documentElement;
+  let pOpen = false;
+  const accs = [...pn.querySelectorAll('.pn-acc')];
+  const accSet = (btn, o) => { btn.setAttribute('aria-expanded', o); btn.nextElementSibling.querySelectorAll('a').forEach(a => a.tabIndex = (o && pOpen) ? 0 : -1); };
+  const pSet = o => { pOpen = o; pn.classList.toggle('open', o); root.classList.toggle('pn-open', o); pb.setAttribute('aria-expanded', o);
+    pn.querySelectorAll('.pn-body a, .pn-body button').forEach(a => a.tabIndex = o ? 0 : -1);
+    accs.forEach(x => accSet(x, false)); };
+  // los apartados con subapartados se despliegan en lugar de navegar (uno abierto a la vez)
+  accs.forEach(btn => btn.addEventListener('click', () => { const o = btn.getAttribute('aria-expanded') !== 'true'; accs.forEach(x => accSet(x, x === btn && o)); }));
+  pSet(false);
+  pb.addEventListener('click', () => pSet(!pOpen));
+  document.addEventListener('click', e => { if (pOpen && !pn.contains(e.target)) pSet(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && pOpen) { pSet(false); pb.focus(); } });
+  const pOn = () => { const c = scrollY > 90; if (c === root.classList.contains('pn-on')) return;
+    root.classList.toggle('pn-on', c); if (c) { show(null); setLang(false); hd.classList.remove('open'); } else pSet(false); };
+  addEventListener('scroll', pOn, {passive:true}); pOn();
+})();
+</script>
+
+
+<main>
+<header class="ah">
+  <nav class="crumb" aria-label="Ruta"><a href="index.html">Inicio</a> / <a href="blog.html">Blog</a> / <span aria-current="page">Guía</span></nav>
+  <div class="ah-meta"><b>Guía</b><span>Employer of Record</span><time datetime="2026-10-20">20 oct 2026</time><span>7 min de lectura</span></div>
+  <h1 lang="en">Employer of Record or Own Entity? A Decision Framework for International Hiring</h1>
+  <p class="ah-lead" lang="en">Companies hiring in other countries often need to decide between using an Employer of Record (EOR) or setting up their own local company. This decision is often treated as a question of which option costs less, but cost is only one part of the picture.</p>
+</header>
+<figure class="a-cover"><img src="img/blog/eor-o-entidad.jpg" alt="" width="1600" height="727"><figcaption>Foto: Unsplash</figcaption></figure>
+<div class="ab">
+  <aside><nav class="toc" aria-label="En este artículo"><a class="toc-back" href="blog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15 8H2M7 3L2 8l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver al blog</a><b>En este artículo</b><ol><li><a href="#start-by-removing-what-does-not-differ">Start by removing what does not differ</a></li><li><a href="#the-six-factor-assessment">The six-factor assessment</a></li><li><a href="#the-break-even-question">The break-even question</a></li><li><a href="#legal-treatment-differs-by-country">Legal treatment differs by country</a></li><li><a href="#set-your-triggers-before-you-start">Set your triggers before you start</a></li><li><a href="#plan-the-transition">Plan the transition</a></li><li><a href="#two-contrasting-cases">Two contrasting cases</a></li><li><a href="#about-intermediano">About Intermediano</a></li></ol>
+    <div class="share"><span>Compartir</span><div class="shr shr-up"><button type="button" class="shr-b" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Compartir</button>
+    <div class="shr-m" role="menu"><b>Compartir</b>
+      <a role="menuitem" data-s="li" target="_blank" rel="noopener"><i class="bi" style="--bc:#0A66C2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></i><span>LinkedIn</span></a>
+      <a role="menuitem" data-s="wa" target="_blank" rel="noopener"><i class="bi" style="--bc:#25D366"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></i><span>WhatsApp</span></a>
+      <a role="menuitem" data-s="gm" target="_blank" rel="noopener"><i class="bi" style="--bc:#EA4335"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></i><span>Gmail</span></a>
+      <a role="menuitem" data-s="mail"><i><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg></i><span>Correo</span></a>
+      <a role="menuitem" data-s="x" target="_blank" rel="noopener"><i class="bi" style="--bc:#000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></i><span>X</span></a>
+      <a role="menuitem" data-s="fb" target="_blank" rel="noopener"><i class="bi" style="--bc:#0866FF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></i><span>Facebook</span></a>
+      <button type="button" role="menuitem" data-s="copy"><i><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></i><span>Copiar enlace</span></button>
+      <button type="button" role="menuitem" data-s="more" hidden><i><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></svg></i><span>Más opciones</span></button>
+    </div></div></div></nav></aside>
+  <article class="prose" lang="en"><p>The better question is: which option makes the most sense for this country, the number of employees you plan to hire, and how long you expect to operate there?</p><p>This article gives you a framework to answer it. It separates the costs that do not change between the two models from the costs that do, offers a six-factor assessment, provides a break-even formula that you fill in with your own quotes, and explains how to plan a transition from one model to the other. It does not use industry benchmarks for the headcount at which one model beats the other, because the figures depend on the country, the provider and the way each company defines its costs.</p><h2 id="start-by-removing-what-does-not-differ">Start by removing what does not differ</h2><p>Some costs are the same in both models because the law attaches them to the legal employer, whoever that is. In Brazil, every employer must deposit 8% of each worker’s remuneration in the severance fund, and the base includes the 13th salary and vacation pay when the vacation is taken (Law 8,036/1990, art. 15). Every employer also pays a social security contribution of 20% on the remuneration paid to employees, plus a contribution linked to workplace accident risk (Law 8,212/1991, art. 22, as reproduced by Legjur), and a contribution to third parties whose rate depends on the company’s FPAS code (Law 11,457/2007, art. 3, Chamber of Deputies). If an EOR is the employer, it owes these amounts and usually passes them on. If your own entity is the employer, it owes them directly. Either way, the salary, statutory extra pay and employer contributions are similar, so a fair comparison focuses on what differs:</p><p>Your own quotes and legal advice will fill in the numbers. The structure above tells you which numbers to ask for.</p><h2 id="the-six-factor-assessment">The six-factor assessment</h2><p>Score each factor for the country in question. A factor points to an EOR, to an entity, or is neutral.</p><p>If most factors point to an EOR, start there. If most point to an entity, prepare one. If they are mixed, use the break-even formula below and set clear triggers for a later change.</p><h2 id="the-break-even-question">The break-even question</h2><p>The central financial question is the headcount at which the entity’s fixed running costs are outweighed by the EOR fees you would keep paying. A simple version:</p><p>Break-even headcount = annual fixed cost of running the entity ÷ annual EOR service fee per employee</p><p>Both numbers must be for the same country and the same period.</p><p>To use it:</p><ul><li>Estimate the entity’s annual fixed cost. Include formation costs spread over the horizon, accounting and tax compliance, legal support, payroll system or outsourcing, local management time, insurance and any required audits.</li><li>Take the annual EOR fee per employee from the written breakdown a provider gives you, excluding items that are passed through at cost, since those also exist in your entity (see our guide to choosing an employer of record).</li><li>Divide. The result is the approximate headcount at which the entity becomes cheaper on running costs alone.</li><li>Adjust for time and risk. Add the cost of delay if hiring must start before an entity is ready, and the management time an entity absorbs.</li></ul><p>An illustration with invented numbers, for method only and not as market data: if the entity’s annual fixed cost is 60,000 currency units and the annual EOR fee is 6,000 per employee, the break-even headcount is 10. Below ten employees the EOR is cheaper on running costs. Above ten the entity is cheaper, before adjusting for formation cost, time and risk. If your quotes are 90,000 and 5,000, the break-even is 18. The gap between the two results shows why a benchmark from another company or country is a poor substitute for your own quotes.</p><p>The formula does not capture everything. It ignores that headcount may not grow as planned, that an entity creates its own obligations, and that an EOR gives you a way to exit a market without winding down a company. Treat the result as one input.</p><h2 id="legal-treatment-differs-by-country">Legal treatment differs by country</h2><p>The same model can be treated differently from one country to the next, which is why the sixth factor exists.</p><p>Brazil. Lefosse analyses the EOR model under the country’s outsourcing rules, even though it is not classic outsourcing, and warns of three risks: a finding of direct employment by the client, subsidiary or joint liability of the client, and reclassification under a different union. It concludes that the model is not illegal in itself but is not an absolute shield, and it recommends planning the move to a definitive hiring model (Lefosse, April 13, 2026). Opening an entity does not remove legal exposure either: under the CLT, companies of the same economic group are jointly liable for obligations arising from the employment relationship, and mere identity of partners is not enough to define a group (art. 2, paragraphs 2 and 3) (CLT, Planalto). Our guide to hiring in Brazil covers the obligations of an employer in detail.</p><p>Mexico. The 2021 reform of the Federal Labour Law prohibits the subcontracting of personnel, defined as a person or company providing or making available its own workers for the benefit of another (art. 12). It permits the subcontracting of specialized services or works that are not part of the corporate purpose or main economic activity of the beneficiary, provided the contractor is registered in the public registry referred to in art. 15 (art. 13) (Chamber of Deputies, LFT reform of April 23, 2021). This does not mean that any particular provider structure is prohibited, but it shows why an arrangement common in one country has to be analysed separately in another.</p><p>The lesson is not that one model is safer. It is that no model should be chosen before local counsel has looked at it.</p><h2 id="set-your-triggers-before-you-start">Set your triggers before you start</h2><p>If you begin with an EOR, decide in advance what would cause you to open an entity. Useful triggers to define, with your own thresholds:</p><ul><li>Headcount reaching the break-even level, or a hiring plan that exceeds it.</li><li>Permanence, when the country moves from an experiment to a core market.</li><li>Control needs, such as policies and benefits that the arrangement cannot accommodate.</li><li>Legal signals, such as advice from counsel or a change in local rules.</li><li>Commercial needs, when contracts or regulators require a local presence.</li></ul><p>Write the triggers down and review them every quarter.</p><h2 id="plan-the-transition">Plan the transition</h2><p>Moving employees from an EOR to your own entity is a legal event, not just an administrative one. Steps to plan:</p><ul><li>Start the entity process early, with counsel, so that it is ready when the trigger is reached.</li><li>Review the provider’s agreement for notice, cooperation and transition clauses.</li><li>Map each employee’s situation: contract terms, tenure, benefits and collective agreement.</li><li>Ask local counsel how the change of employer is treated in the country, since the consequences of transferring employees vary.</li><li>Communicate early with the employees affected.</li><li>Return or delete data at the end of the arrangement, in line with the data processing agreement.</li></ul><h2 id="two-contrasting-cases">Two contrasting cases</h2><p>Case A: a team of three, uncertain plan. A company wants three engineers in Brazil within twelve months but has not decided whether the market will become permanent. Most factors point to an EOR: small headcount, a test horizon, a need for speed. The company defines a trigger, such as a firm decision to grow beyond a number the break-even calculation supports, and asks the provider about transition terms.</p><p>Case B: a team of fifteen, firm plan. A company plans to grow to fifteen employees in eighteen months and to operate permanently. The break-even calculation points toward an entity, and control needs are high. The company starts the entity process now, and may use an EOR only for the first hires while the entity is prepared.</p><p>The right answer is different because the inputs are different.</p><p>EOR or own entity is a decision about fit, not a ranking. Strip out the costs that do not differ, assess six factors, calculate the break-even with your own quotes, involve local counsel on the legal treatment, and set triggers for a later change. Companies that treat the EOR as the first stage of a plan, rather than a permanent answer, are better prepared to move when their circumstances change.</p><h2 id="about-intermediano">About Intermediano</h2><p>Intermediano is a global workforce solutions company. It helps organizations hire, pay and manage people across borders, and it supports professionals who want to build an international career. In the countries where it operates, Intermediano delivers its services through its own team.</p><p>What we do. Employer of Record services, international payroll services, international recruitment, a global recruitment platform, and international mobility for both individuals and companies.</p><p>How we help companies. We help organizations hire talent without opening a local entity, with local legal, tax and payroll expertise supporting compliance, so leaders can focus on growth.</p><p>How we help people. We support professionals with visa guidance, relocation, tax guidance and settling into a new country.</p><p>Global People. Local Impact.</p>
+    <div class="a-end" lang="es"><p><b>¿Quieres aplicarlo en tu caso?</b>Un especialista de Intermediano revisa tu situación y te propone la mejor opción para cada país.</p><a class="tcta" href="contacto.html"><span class="tc-top"><svg viewBox="0 0 20 20" aria-hidden="true" class="tc-l"><path d="M3 10h14M12 5l5 5-5 5"/></svg><span class="tc-t">Hablar con un especialista</span><svg viewBox="0 0 20 20" aria-hidden="true" class="tc-r"><path d="M3 10h14M12 5l5 5-5 5"/></svg></span><span class="tc-line"></span></a></div>
+  </article>
+</div>
+<section class="rel" aria-labelledby="rel-t"><h2 id="rel-t">Sigue leyendo</h2><div class="bgrid"><article class="bp"><a href="articulo-employer-of-record-vs-peo-four-ways-to-employ-people-abroad.html"><figure><img src="img/blog/eor-vs-peo.jpg" alt="" loading="lazy"></figure><div class="bp-t"><small><b>Artículo</b> · Employer of Record · 6 oct 2026</small><h2 lang="en">Employer of Record vs PEO: Four Ways to Employ People Abroad</h2><span class="bp-more">Leer <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a></article><article class="bp"><a href="articulo-how-to-evaluate-an-employer-of-record.html"><figure><img src="img/blog/evaluar-eor.jpg" alt="" loading="lazy"></figure><div class="bp-t"><small><b>Guía</b> · Employer of Record · 15 oct 2026</small><h2 lang="en">How to Evaluate an Employer of Record: A Due Diligence Guide</h2><span class="bp-more">Leer <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a></article><article class="bp"><a href="articulo-international-payroll-works-latam.html"><figure><img src="img/blog/nomina-latam.jpg" alt="" loading="lazy"></figure><div class="bp-t"><small><b>Artículo</b> · Nómina · 8 oct 2026</small><h2 lang="en">How International Payroll Works, and Why Latin America Adds Extra Pay</h2><span class="bp-more">Leer <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a></article></div></section>
+</main>
+
+<section class="fp-cta">
+  <div><h2>¿Abrimos juntos tu próximo mercado?</h2><p>Cuéntanos adónde quieres llegar y un especialista te responde con un plan y un presupuesto a tu medida.</p></div>
+  <div class="fp-btns"><a class="fp-b fp-b-w" href="contacto.html">Hablemos <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="fp-b fp-b-wa" href="https://wa.me/5521968971176" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.5 5.8 1.5 7 0 12.6-5.6 12.6-12.5S23 3 16 3zm0 22.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.4 1.2 1.2-4.3-.3-.4a10.2 10.2 0 0 1-1.6-5.5C5.4 9.8 10.1 5.2 16 5.2s10.6 4.6 10.6 10.3S21.9 25.8 16 25.8zm5.8-7.6c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.7 3.2 1.3 3.2.9 3.8.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>WhatsApp</a></div>
+</section>
+
+<footer class="ft">
+  <div class="ft-in">
+    <div class="ft-cols">
+      <div><img class="ft-logo" src="img/logo-blanco.png" alt="Intermediano" width="236" height="40"><p class="ft-lema">Global People. Local Impact.</p><p class="ft-desc">Employer of Record, nómina, reclutamiento y desarrollo de negocio.</p><ul class="ft-soc"><li><a href="https://www.facebook.com/people/Intermediano-Inc/61557440275159/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 128 1536 1536" aria-hidden="true"><path d="M1248 128q119 0 203.5 84.5T1536 416v960q0 119-84.5 203.5T1248 1664h-188v-595h199l30-232h-229V689q0-56 23.5-84t91.5-28l122-1V369q-63-9-178-9-136 0-217.5 80T820 666v171H620v232h200v595H288q-119 0-203.5-84.5T0 1376V416q0-119 84.5-203.5T288 128h960z"/></svg></a></li><li><a href="https://x.com/intermediano" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 32 448 448" aria-hidden="true"><path d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm297.1 84L257.3 234.6 379.4 396H283.8L209 298.1 123.3 396H75.8l111-126.9L69.7 116h98l67.7 89.5L313.6 116h47.5zM323.3 367.6L153.4 142.9H125.1L296.9 367.6h26.3z"/></svg></a></li><li><a href="https://www.linkedin.com/company/intermediano-inc" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 128 1536 1536" aria-hidden="true"><path d="M237 1414h231V720H237v694zm246-908q-1-52-36-86t-93-34-94.5 34-36.5 86q0 51 35.5 85.5T351 626h1q59 0 95-34.5t36-85.5zm585 908h231v-398q0-154-73-233t-193-79q-136 0-209 117h2V720H595q3 66 0 694h231v-388q0-38 7-56 15-35 45-59.5t74-24.5q116 0 116 157v371zm468-998v960q0 119-84.5 203.5T1248 1664H288q-119 0-203.5-84.5T0 1376V416q0-119 84.5-203.5T288 128h960q119 0 203.5 84.5T1536 416z"/></svg></a></li><li><a href="https://www.tiktok.com/@intermediano_inc" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg></a></li><li><a href="https://www.instagram.com/intermediano.inc/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 128 1536 1536" aria-hidden="true"><path d="M1024 896q0-106-75-181t-181-75-181 75-75 181 75 181 181 75 181-75 75-181zm138 0q0 164-115 279t-279 115-279-115-115-279 115-279 279-115 279 115 115 279zm108-410q0 38-27 65t-65 27-65-27-27-65 27-65 65-27 65 27 27 65zM768 266q-7 0-76.5-.5t-105.5 0-96.5 3-103 10T315 297q-50 20-88 58t-58 88q-11 29-18.5 71.5t-10 103-3 96.5 0 105.5.5 76.5-.5 76.5 0 105.5 3 96.5 10 103T169 1349q20 50 58 88t88 58q29 11 71.5 18.5t103 10 96.5 3 105.5 0 76.5-.5 76.5.5 105.5 0 96.5-3 103-10 71.5-18.5q50-20 88-58t58-88q11-29 18.5-71.5t10-103 3-96.5 0-105.5-.5-76.5.5-76.5 0-105.5-3-96.5-10-103T1367 443q-20-50-58-88t-88-58q-29-11-71.5-18.5t-103-10-96.5-3-105.5 0-76.5.5zm768 630q0 229-5 317-10 208-124 322t-322 124q-88 5-317 5t-317-5q-208-10-322-124T5 1213q-5-88-5-317t5-317q10-208 124-322t322-124q88-5 317-5t317 5q208 10 322 124t124 322q5 88 5 317z"/></svg></a></li></ul></div>
+      <div><h4>Servicios</h4><a href="eor.html">Employer of Record</a><a href="nomina.html">Outsourcing de nómina</a><a href="reclutamiento.html">Reclutamiento</a><a href="desarrollo-negocio.html">Desarrollo de negocio</a><a href="movilidad.html">Plataforma de movilidad</a></div>
+      <div><h4>Empresa</h4><a href="nosotros.html">Nosotros</a><a href="paises.html">Dónde estamos</a><a href="contacto.html">Contacto</a></div>
+      <div><h4>Recursos</h4><a href="blog.html">Blog</a><a href="revistas.html">Revistas</a><a href="preguntas-frecuentes.html">Preguntas frecuentes</a><a href="index.html#newsletter">Newsletter</a><a href="https://recruitment.intermediano.com/job-openings" target="_blank" rel="noopener">Ofertas de empleo</a><a href="https://wa.me/5521968971176" target="_blank" rel="noopener">WhatsApp</a></div>
+    </div>
+    <div class="ft-base"><span>© Intermediano Inc.</span><span class="ft-legal"><a href="#">Política de datos</a><a href="#">Cookies</a><a href="#">Aviso legal</a><a href="preguntas-frecuentes.html">FAQ</a></span></div>
+  </div>
+</footer>
+<a class="wa-fab" href="https://wa.me/5521968971176" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.5 5.8 1.5 7 0 12.6-5.6 12.6-12.5S23 3 16 3zm0 22.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.4 1.2 1.2-4.3-.3-.4a10.2 10.2 0 0 1-1.6-5.5C5.4 9.8 10.1 5.2 16 5.2s10.6 4.6 10.6 10.3S21.9 25.8 16 25.8zm5.8-7.6c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.7 3.2 1.3 3.2.9 3.8.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg></a>
+<script>
+// Índice: marca la sección que se está leyendo
+(() => { const links = [...document.querySelectorAll('.toc ol a')], heads = [...document.querySelectorAll('.prose h2[id]')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // marca en rojo la sección por la que va la lectura (la última cuyo título ya pasó por arriba)
+  // la línea roja de cada apartado se va rellenando mientras lo lees; los ya leídos quedan llenos
+  const end = document.querySelector('.a-end') || document.querySelector('.prose').lastElementChild;
+  const mark = () => { const y = innerHeight * .3, tops = heads.map(h => h.getBoundingClientRect().top), last = end.getBoundingClientRect().top;
+    let cur = 0; tops.forEach((t, i) => { if (t <= y) cur = i; });
+    links.forEach((a, i) => { const start = tops[i], stop = i + 1 < tops.length ? tops[i + 1] : last;
+      const p = i < cur ? 1 : i > cur ? 0 : Math.max(0, Math.min(1, (y - start) / Math.max(1, stop - start)));
+      a.style.setProperty('--p', p.toFixed(3)); a.classList.toggle('on', i === cur && tops[0] <= y + 40); a.classList.toggle('done', i < cur); }); };
+  addEventListener('scroll', mark, {passive: true}); addEventListener('resize', mark); mark();
+  // clic en el índice: baja deslizando (desplazamiento suave del navegador) sin tocar la dirección ni el historial
+  links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); const h = document.getElementById(a.getAttribute('href').slice(1)); if (!h) return;
+    window.scrollTo({top: h.getBoundingClientRect().top + window.pageYOffset - 100, behavior: 'smooth'}); }));
+  // Compartir: en el móvil abre el menú del sistema; si no, un menú propio (copiar, WhatsApp, LinkedIn, correo, X, Facebook)
+  const url = location.href.split('#')[0], title = document.querySelector('.ah h1').textContent.trim(), enc = encodeURIComponent;
+  const L = {li: 'https://www.linkedin.com/sharing/share-offsite/?url=' + enc(url), gm: 'https://mail.google.com/mail/?view=cm&fs=1&su=' + enc(title) + '&body=' + enc(title + ' ' + url), wa: 'https://wa.me/?text=' + enc(title + ' ' + url), mail: 'mailto:?subject=' + enc(title) + '&body=' + enc(title + String.fromCharCode(10, 10) + url), x: 'https://twitter.com/intent/tweet?text=' + enc(title) + '&url=' + enc(url), fb: 'https://www.facebook.com/sharer/sharer.php?u=' + enc(url)};
+  const toast = t => { let el = document.querySelector('.shr-ok'); if (!el) { el = document.createElement('div'); el.className = 'shr-ok'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+    el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 1800); };
+  const copy = () => (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Enlace copiado'), () => { prompt('Copia el enlace:', url); });
+  const setOpen = (w, o) => { w.classList.toggle('open', o); w.querySelector('.shr-b').setAttribute('aria-expanded', o); };
+  document.querySelectorAll('.shr [data-s]').forEach(x => { if (L[x.dataset.s]) x.href = L[x.dataset.s]; if (x.dataset.s === 'more' && navigator.share) x.hidden = false; });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.shr-b'), it = e.target.closest('.shr [data-s]');
+    if (b) { e.preventDefault(); const w = b.closest('.shr'), o = !w.classList.contains('open');
+      document.querySelectorAll('.shr.open').forEach(x => setOpen(x, false)); setOpen(w, o); return; }
+    if (it) { const k = it.dataset.s; if (k === 'copy') { e.preventDefault(); copy(); } if (k === 'more') { e.preventDefault(); navigator.share({title, url}).catch(() => {}); }
+      setOpen(it.closest('.shr'), false); return; }
+    document.querySelectorAll('.shr.open').forEach(x => { if (!x.contains(e.target)) setOpen(x, false); });
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.shr.open').forEach(x => setOpen(x, false)); });
+})();
+</script>
+<script type="module" src="/intermediano-chat.js?v=20261127b"></script>
+<script src="intermediano-chat-aviso.js?v=20261127" defer></script>
+<!-- Agenda de llamadas (formulario + Cal.com) y comprobación de correo de empresa: archivos compartidos -->
+<script src="correo-empresa.js" defer></script>
+<script src="intermediano-agenda.js" defer></script>
+</body>
+</html>

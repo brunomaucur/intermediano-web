@@ -1,0 +1,51 @@
+/* Calculadora animada de Intermediano (ilustración hecha con código).
+   Solo anima transform y opacity, en bucle. Todo con prefijo imc-. */
+.imc { --imc-w: 150px; position: relative; width: var(--imc-w); flex: none; pointer-events: none; }
+.imc-body {
+  position: relative; width: 100%; padding: calc(var(--imc-w) * .09); border-radius: calc(var(--imc-w) * .14);
+  background: #fff; box-shadow: 0 24px 44px -20px rgba(0, 0, 0, .45), 0 0 0 1px rgba(26, 26, 26, .06);
+  animation: imcFlota 4.5s ease-in-out infinite alternate; will-change: transform;
+}
+.imc-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: calc(var(--imc-w) * .06); }
+.imc-top img { width: calc(var(--imc-w) * .17); height: auto; display: block; }
+.imc-top span { display: flex; gap: calc(var(--imc-w) * .025); }
+.imc-top span i { display: block; width: calc(var(--imc-w) * .045); height: calc(var(--imc-w) * .045); border-radius: 50%; background: #e3e6ea; }
+.imc-screen {
+  position: relative; height: calc(var(--imc-w) * .34); border-radius: calc(var(--imc-w) * .06); background: #1a1a1a; overflow: hidden;
+  font-family: "Google Sans Flex", system-ui, Arial, sans-serif; color: #fff;
+}
+.imc-screen small { text-transform: none; opacity: 1; position: absolute; left: calc(var(--imc-w) * .07); top: calc(var(--imc-w) * .05); font-size: calc(var(--imc-w) * .062); letter-spacing: -.01em; color: rgba(255, 255, 255, .55); }
+.imc-v {
+  position: absolute; right: calc(var(--imc-w) * .07); bottom: calc(var(--imc-w) * .07); font-size: calc(var(--imc-w) * .13); font-weight: 500;
+  letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; opacity: 0; transform: translateY(40%);
+  animation: imcValor 9s cubic-bezier(.2, .8, .2, 1) infinite; will-change: transform, opacity;
+}
+.imc-v:nth-of-type(2) { animation-delay: 3s; }
+.imc-v:nth-of-type(3) { animation-delay: 6s; }
+.imc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--imc-w) * .045); margin-top: calc(var(--imc-w) * .07); }
+.imc-keys i { position: relative; display: block; aspect-ratio: 1; border-radius: calc(var(--imc-w) * .04); background: #eef0f3; animation: imcTecla 3s ease-in-out infinite; will-change: transform; }
+.imc-keys i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #d92c2c; opacity: 0; animation: inherit; animation-name: imcLuz; }
+.imc-keys i:nth-child(4n) { background: #d92c2c; }
+.imc-keys i:nth-child(4n)::after { background: #1a1a1a; }
+.imc-keys i:last-child { background: #1a1a1a; }
+.imc-keys i:last-child::after { background: #d92c2c; }
+/* Solo unas pocas teclas «se pulsan», en orden; el resto queda quieta */
+.imc-keys i { animation-play-state: paused; }
+.imc-keys i:nth-child(2), .imc-keys i:nth-child(7), .imc-keys i:nth-child(9), .imc-keys i:nth-child(12) { animation-play-state: running; }
+.imc-keys i:nth-child(2) { animation-delay: .2s; }
+.imc-keys i:nth-child(7) { animation-delay: .6s; }
+.imc-keys i:nth-child(9) { animation-delay: 1s; }
+.imc-keys i:nth-child(12) { animation-delay: 1.5s; }
+@keyframes imcFlota { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-8px) rotate(1deg); } }
+@keyframes imcValor {
+  0% { opacity: 0; transform: translateY(40%); }
+  6%, 30% { opacity: 1; transform: none; }
+  36%, 100% { opacity: 0; transform: translateY(-40%); }
+}
+@keyframes imcTecla { 0%, 14%, 100% { transform: scale(1); } 6% { transform: scale(.86); } }
+@keyframes imcLuz { 0%, 14%, 100% { opacity: 0; } 5% { opacity: .9; } }
+@media (prefers-reduced-motion: reduce) {
+  .imc-body, .imc-keys i, .imc-keys i::after { animation: none; }
+  .imc-v { animation: none; }
+  .imc-v:first-of-type { opacity: 1; transform: none; }
+}

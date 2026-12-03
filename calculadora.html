@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de costo de contratación | Intermediano</title>
+<meta name="description" content="Calcula cuánto cuesta emplear a una persona en otro país, con cargas sociales, beneficios obligatorios y costo de desvinculación.">
+<meta name="robots" content="noindex"><!-- Quitar noindex cuando los datos de los tres países estén validados -->
+<link rel="canonical" href="https://intermediano.com/calculadora/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Calculadora de costo de contratación | Intermediano", "url": "https://intermediano.com/calculadora/", "publisher": {"@type": "Organization", "name": "Intermediano", "url": "https://intermediano.com/"}}</script>
+<style>
+:root{
+  --red:#d92c2c; --salmon:#ff4d4d; --sky:#4f8cff; --gray:#454545; --ink:#1a1a1a; --off:#f7f7f7;
+  --muted:#6b6b6b; --line:rgba(26,26,26,.09);
+  --ocean:#e9edf2; --panel:#e8ebef; --land:#cdd3da; --border:#e9edf2;
+  --ease:cubic-bezier(.2,0,0,1);
+  --gutter:clamp(16px,2.2vw,32px);
+  --sec:clamp(72px,8vw,128px);   /* espacio entre secciones */
+}
+@font-face {
+  font-family: 'Google Sans Flex';
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/google-sans-flex-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Google Sans Flex';
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/google-sans-flex-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font-family:"Google Sans Flex",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+/* ===== NAVBAR ESTÁTICA · Intermediano ===== */
+:root{
+  --nv-red:#d92c2c;--nv-wine:#b31f23;--nv-ink:#1a1a1a;--nv-text:#333;--nv-soft:#454545;--nv-mute:#666;
+  --nv-line:rgba(17,17,17,.08);--nv-ease:cubic-bezier(.2,.7,.2,1);
+}
+
+/* Barra */
+.nv{position:absolute;top:14px;left:16px;right:16px;z-index:20;max-width:1240px;margin:0 auto;
+  background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid var(--nv-line);border-radius:12px;box-shadow:0 14px 40px -20px rgba(0,0,0,.35)}
+.nv-in{position:relative;height:62px;display:flex;align-items:center;justify-content:center;padding:0 12px 0 22px}
+.nv-logo{position:absolute;left:22px;top:50%;transform:translateY(-50%);display:block}
+.nv-logo img{display:block;height:28px;width:auto}
+
+/* Enlaces centrales */
+.nv-links{display:flex;align-items:center;gap:30px}
+.nv-links>a{position:relative;font-size:15.5px;font-weight:500;letter-spacing:-.01em;color:var(--nv-text);text-decoration:none;line-height:24px}
+.nv-links>a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;background:var(--nv-red);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--nv-ease)}
+.nv-links>a:hover,.nv-links>a[aria-expanded="true"],.nv-links>a[aria-current="page"]{color:var(--nv-ink)}
+.nv-links>a:hover::after,.nv-links>a[aria-expanded="true"]::after,.nv-links>a[aria-current="page"]::after{transform:scaleX(1)}
+
+/* Derecha: idioma + contacto */
+.nv-right{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:54px}
+.nv-cta{display:block;padding:10px 18px;border-radius:10px;background:var(--nv-red);color:#fff;font-size:14.5px;font-weight:500;letter-spacing:-.01em;text-decoration:none;transition:background .25s}
+.nv-cta:hover{background:var(--nv-wine)}
+
+.lsel{position:relative}
+.lsel-b{display:inline-flex;align-items:center;gap:7px;padding:7px 14px 7px 11px;border:1px solid var(--nv-ink);border-radius:10px;background:#fff;color:var(--nv-ink);font:500 14.5px/1.55 "Google Sans Flex",Arial,sans-serif;letter-spacing:-.01em;cursor:pointer;transition:background .2s}
+.lsel-b:hover,.lsel.open .lsel-b{background:#f6f2ee}
+.lsel-g{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.lsel-l{position:absolute;top:calc(100% + 10px);right:0;z-index:60;width:290px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid #ece8e3;border-radius:12px;box-shadow:0 22px 50px -16px rgba(0,0,0,.25);
+  opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .25s,visibility 0s .25s}
+.lsel.open .lsel-l{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.lsel-l a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--nv-soft);font-size:15px;font-weight:500;letter-spacing:-.01em;text-decoration:none}
+.lsel-l a b{color:var(--nv-ink);font-weight:600}
+.lsel-l a:hover,.lsel-l a:focus-visible,.lsel-l a[aria-current]{background:#f6f2ee}
+.lsel-l img{width:20px;height:20px}
+.lsel-ok{width:18px;height:18px;margin-left:auto;fill:none;stroke:var(--nv-ink);stroke-width:1.8}
+
+/* Desplegables (mega) */
+.mega-backdrop{position:fixed;inset:0;z-index:18;background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
+  opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+body.mega-open .mega-backdrop{opacity:1;visibility:visible;transition-delay:0s}
+.mega{position:absolute;top:86px;left:16px;right:16px;z-index:19;max-width:1240px;margin:0 auto;box-sizing:border-box;padding:30px 34px;
+  background:#fff;border:1px solid var(--nv-line);border-radius:12px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);
+  opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .4s var(--nv-ease),visibility 0s .4s}
+.mega.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.mega::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}   /* puente invisible sobre el hueco */
+.mx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px 60px}
+.mx-t{margin:0;font-size:clamp(32px,2.8vw,42px);font-weight:500;letter-spacing:-.04em;line-height:1.05;color:var(--nv-ink)}
+.mx-d{margin:10px 0 0;max-width:320px;font-size:15px;line-height:1.45;color:var(--nv-mute)}
+.mx-r{padding-top:22px}
+.mx-list{display:grid;grid-template-columns:repeat(2,max-content);gap:4px 48px}
+.mx-list.mx-flags{grid-template-columns:repeat(3,max-content)}
+.mx-list a{display:inline-flex;align-items:center;gap:9px;padding:4px 0;font-size:15.5px;color:var(--nv-soft);text-decoration:none;transition:color .2s,opacity .3s}
+.mx-list a img{width:18px;height:18px;border-radius:50%;object-fit:cover}
+.mx-list a.mx-calc{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.mx-list a.mx-calc small{font-size:12.5px;font-weight:400;line-height:1.4;color:#6b7179;letter-spacing:0;white-space:normal;max-width:30em}
+
+.mx-list:hover a{opacity:.45}
+.mx-list a:hover,.mx-list a:focus-visible{opacity:1;color:var(--nv-wine)}
+.mx-all{display:inline-block;margin-top:14px;font-size:15px;font-weight:500;color:var(--nv-wine);text-decoration:none}
+
+/* Botón de menú (solo pantallas estrechas) */
+.nv-menu{display:none;align-items:center;gap:10px;padding:9px 14px;border:0;border-radius:10px;background:var(--nv-ink);color:#fff;font:500 14px "Google Sans Flex",Arial,sans-serif;cursor:pointer}
+.nv-menu i{position:relative;width:14px;height:8px}
+.nv-menu i::before,.nv-menu i::after{content:"";position:absolute;left:0;right:0;height:1.6px;background:currentColor;transition:transform .3s var(--nv-ease)}
+.nv-menu i::before{top:0}.nv-menu i::after{bottom:0}
+.nv.open .nv-menu i::before{transform:translateY(3.2px) rotate(45deg)}
+.nv.open .nv-menu i::after{transform:translateY(-3.2px) rotate(-45deg)}
+
+@media (max-width:1100px){
+  .mega,.mega-backdrop{display:none}
+  .nv-in{justify-content:flex-end;padding-right:10px}
+  .nv-right{position:static;transform:none;gap:10px}
+  .nv-right .nv-cta,.nv-right .lsel{display:none}
+  .nv-menu{display:inline-flex}
+  .nv-links{position:absolute;top:calc(100% + 8px);left:-1px;right:-1px;flex-direction:column;align-items:flex-start;gap:4px;padding:18px 22px 22px;
+    background:#fff;border:1px solid var(--nv-line);border-radius:12px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);
+    opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .35s var(--nv-ease),visibility 0s .35s}
+  .nv.open .nv-links{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  .nv-links>a{font-size:22px;letter-spacing:-.03em;padding:4px 0}
+  .nv-links>a::after{display:none}
+  .nv-links .nv-cta{margin-top:12px;font-size:15px}
+}
+@media (min-width:1101px){.nv-links .nv-cta{display:none}}
+@media (prefers-reduced-motion:reduce){.nv *,.mega,.mega-backdrop,.lsel-l{transition:none!important}}
+/* Pastilla flotante al bajar (la barra de arriba se queda arriba) */
+.pn{--pe:cubic-bezier(.2,.7,.2,1);position:fixed;top:14px;left:50%;z-index:60;width:min(1200px,calc(100% - 32px));transform:translate(-50%,-160%);opacity:0;pointer-events:none;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(17,17,17,.08);border-radius:16px;box-shadow:0 14px 40px -20px rgba(0,0,0,.35);transition:width .75s var(--pe),transform .6s var(--pe),opacity .35s,background .4s}
+html.pn-on .pn{width:min(420px,calc(100% - 32px));transform:translate(-50%,0);opacity:1;pointer-events:auto}
+html.pn-on .pn.open{width:min(540px,calc(100% - 32px));background:#fff}
+.pn-top{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 8px 0 18px}
+.pn-logo{display:block;line-height:0}.pn-logo img{height:24px;width:auto}
+.pn-btn{display:flex;align-items:center;gap:12px;background:none;border:0;cursor:pointer;font:500 14px/1 "Google Sans Flex",Arial,sans-serif;color:var(--ink);padding:9px 12px;border-radius:10px;transition:background .25s}
+.pn-btn:hover{background:rgba(0,0,0,.06)}
+.pn-btn .l2,.pn.open .pn-btn .l1{display:none}.pn.open .pn-btn .l2{display:inline}
+.pn-ic{position:relative;width:22px;height:12px}
+.pn-ic i{position:absolute;left:0;right:0;height:1.6px;background:var(--ink);border-radius:2px;transition:transform .45s var(--pe),top .45s var(--pe)}
+.pn-ic i:first-child{top:2px}.pn-ic i:last-child{top:9px}
+.pn.open .pn-ic i:first-child{top:5.5px;transform:rotate(45deg)}.pn.open .pn-ic i:last-child{top:5.5px;transform:rotate(-45deg)}
+.pn-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--pe)}
+.pn.open .pn-body{grid-template-rows:1fr}
+.pn-in{overflow:hidden;min-height:0;padding:0 18px}
+.pn-in{max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain}
+.pn-list{list-style:none;margin:4px 0 0;padding:0}
+.pn-list>li{opacity:0;transform:translateY(12px);transition:opacity .4s,transform .5s var(--pe)}
+.pn.open .pn-list>li,.pn.open .pn-cta-row{opacity:1;transform:none;transition-delay:calc(.05s * var(--i) + .12s)}
+.pn-it{display:flex;align-items:center;gap:8px;width:100%;padding:7px 0;border:0;background:none;cursor:pointer;font:500 22px/1.2 "Google Sans Flex",Arial,sans-serif;letter-spacing:-.03em;color:var(--ink);text-align:left;transition:filter .35s,opacity .35s,color .2s}
+.pn-list:hover>li>.pn-it{filter:blur(2px);opacity:.35}
+.pn-list>li>.pn-it:hover,.pn-list>li>.pn-it:focus-visible,.pn-list>li>.pn-acc[aria-expanded="true"]{filter:none;opacity:1}
+.pn-ch{width:14px;height:14px;color:#8a8a8a;transition:transform .35s var(--pe)}
+.pn-acc[aria-expanded="true"] .pn-ch{transform:rotate(180deg)}
+.pn-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--pe)}
+.pn-acc[aria-expanded="true"]+.pn-sub{grid-template-rows:1fr}
+.pn-sub-in{overflow:hidden;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+.pn-sub-in a{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:14.5px;color:#555;transition:color .2s}
+.pn-sub-in a:hover,.pn-sub-in a:focus-visible{color:var(--red)}
+.pn-sub-in img{width:16px;height:16px;border-radius:50%;object-fit:cover}
+.pn-sub-in a:first-child{margin-top:2px}
+.pn-sub-in .pn-all{grid-column:1/-1;margin:4px 0 10px;font-weight:500;color:var(--red)}
+.pn-cta-row{display:flex;align-items:center;gap:8px;margin-top:16px;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .5s var(--pe)}
+.pn-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 16px;border-radius:10px;font-size:14px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;transition:background .2s}
+.pn-b-red{background:var(--red);color:#fff}.pn-b-red:hover{background:#b92222}
+.pn-b-ink{background:var(--ink);color:#fff}.pn-b-ink:hover{background:#000}
+.pn-b-wa{width:42px;padding:0;background:#25d366;color:#fff}.pn-b-wa:hover{background:#1fb457}
+.pn-foot{border-top:1px solid rgba(0,0,0,.1);margin-top:16px;padding:12px 0 16px;font-size:13px;color:#8a8a8a}
+.pn-foot small{font-size:13px}.pn-foot a{color:var(--ink)}.pn-foot a:hover{color:var(--red)}
+/* el resto de la página queda translúcido mientras la pastilla está abierta */
+.pn-backdrop{position:fixed;inset:0;z-index:59;background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+html.pn-open .pn-backdrop{opacity:1;visibility:visible;transition-delay:0s}
+@media (max-width:480px){.pn-b-ink span{display:none}.pn-b-ink{width:42px;padding:0}}
+@media (prefers-reduced-motion:reduce){.pn,.pn *,.pn-backdrop{transition:none!important}}
+/* botón Contáctanos dentro de la pastilla y WhatsApp flotante abajo a la derecha */
+.pn-r{display:flex;align-items:center;gap:4px}
+.pn-cta{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:10px;background:var(--red);color:#fff;font-size:14px;font-weight:500;letter-spacing:-.01em;transition:background .2s}
+.pn-cta:hover{background:#b92222}
+html.pn-on .pn{width:min(480px,calc(100% - 32px))}
+html.pn-on .pn.open{width:min(560px,calc(100% - 32px))}
+.wa-fab{position:fixed;right:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px);z-index:55;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);transition:transform .3s cubic-bezier(.34,1.5,.64,1),background .2s}
+.wa-fab:hover{transform:scale(1.08);background:#1fb457}
+.wa-fab:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+html.pn-open .wa-fab{opacity:0;pointer-events:none}
+
+
+.qcall{position:relative;display:inline-flex;align-items:center;height:54px;padding:0 60px 0 26px;border-radius:32px;background:var(--ink);color:#fff;font-size:clamp(15px,1.15vw,17px);font-weight:500;letter-spacing:-.02em;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.qcall .qc-b{position:absolute;top:6px;bottom:6px;right:6px;left:calc(100% - 48px);border-radius:100px;background:#fff;transition:left .6s cubic-bezier(.65,0,.35,1)}
+.qcall .qc-t{position:relative;z-index:1;white-space:nowrap;transition:color .45s cubic-bezier(.65,0,.35,1)}
+.qcall .qc-a{position:absolute;z-index:2;right:19px;top:50%;width:16px;height:16px;margin-top:-8px;overflow:hidden;color:var(--ink)}
+.qcall .qc-a svg{position:absolute;top:0;left:0;width:16px;height:16px;transition:transform .5s cubic-bezier(.65,0,.35,1)}
+.qcall .qc-a svg+svg{left:-16px}
+.qcall:hover .qc-b,.qcall:focus-visible .qc-b{left:6px}
+.qcall:hover .qc-t,.qcall:focus-visible .qc-t{color:var(--ink)}
+.qcall:hover .qc-a svg,.qcall:focus-visible .qc-a svg{transform:translateX(16px)}
+.qcall:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.qcall .qc-b,.qcall .qc-t,.qcall .qc-a svg{transition:none}}
+
+/* ---------- Contacto ---------- */
+.ct{max-width:1320px;margin:0 auto;padding:clamp(120px,11vw,160px) var(--gutter) var(--sec);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,88px);align-items:start}
+.crumb{font-size:13px;color:#7a8088;margin-bottom:18px}.crumb a:hover{color:var(--red)}
+.ct h1{margin:0;font-size:clamp(38px,4.2vw,64px);line-height:1.02;letter-spacing:-.04em;font-weight:500;max-width:11em}
+.ct-lead{margin:16px 0 0;font-size:clamp(16px,1.2vw,18px);line-height:1.55;color:#555;max-width:32em}
+.cf{margin-top:clamp(28px,3vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2vw,28px) clamp(18px,2vw,28px)}
+.cf .full{grid-column:1/-1}
+.fld label{display:block;font-size:13.5px;font-weight:500;color:#454545;margin-bottom:6px}
+.fld input,.fld select,.fld textarea{width:100%;border:0;border-bottom:1.5px solid #c9cfd6;background:transparent;padding:10px 0;font:inherit;font-size:17px;color:var(--ink);border-radius:0;transition:border-color .2s}
+.fld textarea{min-height:120px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-bottom-color:var(--ink)}
+.fld input:user-invalid,.fld textarea:user-invalid{border-bottom-color:var(--red)}
+.cnt{display:block;text-align:right;font-size:12px;color:#8a8a8a;margin-top:4px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:#454545;cursor:pointer}
+.chk input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--red)}
+.cf-send{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.cf-btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border:0;border-radius:32px;background:var(--red);color:#fff;font:inherit;font-size:16px;font-weight:500;cursor:pointer;transition:background .2s,transform .25s}
+.cf-btn:hover{background:#b92222;transform:translateY(-2px)}.cf-btn svg{width:16px;height:16px}
+.cf-note{font-size:14px;color:#6b7179}
+.cf-ok{display:none;grid-column:1/-1;padding:16px 18px;border-radius:14px;background:#e3f4e8;color:#1f5f33;font-size:15px}
+/* tarjeta de datos */
+.ci{position:sticky;top:100px;background:var(--panel);border-radius:24px;padding:clamp(26px,2.8vw,40px)}
+.ci dl{margin:0}
+.ci dt{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#7a8088;margin-top:22px}
+.ci dt:first-child{margin-top:0}
+.ci dd{margin:6px 0 0;font-size:clamp(17px,1.35vw,20px);letter-spacing:-.015em}
+.ci dd a{border-bottom:1.5px solid var(--red);transition:color .2s}.ci dd a:hover{color:var(--red)}
+.ct-soc{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0;padding:0}
+.ct-soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);transition:background .25s,color .25s,transform .3s}
+.ct-soc svg{width:18px;height:18px;fill:currentColor}
+.ct-soc a:hover{background:var(--ink);color:#fff;transform:translateY(-3px)}
+.ci .ct-soc a{border-bottom-color:var(--ink)}.ci .ct-soc a:hover{color:#fff}
+.ci .qcall{margin-top:28px}
+@media (max-width:900px){.ct{grid-template-columns:1fr}.ci{position:static}.cf{grid-template-columns:1fr}}
+/* ---------- Pie de página ---------- */
+.ft{background:#000;color:#fff;padding:clamp(48px,5vw,72px) 0 30px}
+.ft-in{max-width:1500px;margin:0 auto;padding:0 clamp(20px,9vw,200px)}
+.ft-cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:clamp(36px,4vw,52px)}
+.ft-logo{display:block;height:50px;width:auto}
+.ft-lema{margin:clamp(28px,3vw,40px) 0 0;font-size:clamp(22px,1.7vw,28px);font-weight:500;letter-spacing:-.03em}
+.ft-desc{margin:14px 0 0;max-width:22em;font-size:clamp(15px,1.1vw,18px);line-height:1.6;color:#e9e9e9}
+.ft-soc{list-style:none;display:flex;flex-wrap:wrap;gap:13px;margin:28px 0 0;padding:0}
+.ft .ft-soc a{display:grid;margin:0;place-items:center;width:52px;height:52px;border-radius:50%;border:1.5px solid #fff;color:#fff;transition:background .25s,color .25s,transform .3s cubic-bezier(.2,.7,.2,1)}
+.ft-soc svg{width:21px;height:21px;fill:currentColor}
+.ft .ft-soc a:hover{background:#fff;color:#000;transform:translateY(-3px)}
+.ft h4{margin:12px 0 26px;font-size:15px;font-weight:500;letter-spacing:-.01em;text-transform:uppercase;color:#8a8a8a}
+.ft-cols a{display:block;width:max-content;max-width:100%;margin-bottom:14px;font-size:clamp(15px,1.05vw,18px);letter-spacing:-.015em;color:#fff;transition:color .2s}
+.ft-cols a:hover{color:#ff4d4d}
+.ft-base{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;padding-top:26px;border-top:1px solid rgba(255,255,255,.22);font-size:clamp(15px,1.05vw,18px)}
+.ft-legal{display:flex;flex-wrap:wrap;gap:6px 22px}
+.ft-legal a{font-size:14px;color:#cfcfcf;transition:color .2s}.ft-legal a:hover{color:#fff}
+@media (max-width:900px){.ft-cols{grid-template-columns:1fr 1fr}.ft-cols>div:first-child{grid-column:1/-1}}
+@media (max-width:520px){.ft-cols{grid-template-columns:1fr}}
+/* Botones de la barra con el mismo efecto que «Agenda una llamada»: el círculo blanco crece y la flecha se renueva */
+.nbtn{position:relative;display:inline-flex;align-items:center;overflow:hidden;isolation:isolate;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.nbtn .nb-b{position:absolute;top:4px;bottom:4px;right:4px;border-radius:100px;transition:left .6s cubic-bezier(.65,0,.35,1)}
+.nbtn .nb-t{position:relative;z-index:1;transition:color .45s cubic-bezier(.65,0,.35,1)}
+.nbtn .nb-a{position:absolute;z-index:2;top:50%;overflow:hidden}
+.nbtn .nb-a svg{position:absolute;top:0;left:0;width:100%;height:100%;transition:transform .5s cubic-bezier(.65,0,.35,1)}
+.nbtn .nb-a svg+svg{left:-100%}
+.nbtn:hover .nb-a svg,.nbtn:focus-visible .nb-a svg{transform:translateX(100%)}
+/* Contáctanos (rojo): círculo blanco con flecha roja; al pasar el ratón el blanco llena el botón y el texto pasa a rojo */
+.nbtn.nb-red{height:42px;padding:0 46px 0 18px;border-radius:32px;background:var(--red);color:#fff;font-size:14.5px;font-weight:500;letter-spacing:-.01em}
+.nbtn.nb-red .nb-b{left:calc(100% - 38px);background:#fff}
+.nbtn.nb-red .nb-a{right:15px;width:12px;height:12px;margin-top:-6px;color:var(--red)}
+.nbtn.nb-red:hover .nb-b,.nbtn.nb-red:focus-visible .nb-b{left:4px}
+.nbtn.nb-red:hover .nb-t,.nbtn.nb-red:focus-visible .nb-t{color:var(--red)}
+.nbtn.nb-sm{height:38px;padding:0 42px 0 15px;font-size:14px}
+.nbtn.nb-sm .nb-b{left:calc(100% - 34px)}
+.nbtn.nb-sm .nb-a{right:13px}
+/* Agenda una llamada (negro) en el menú de la barra flotante */
+.nbtn.nb-ink{height:42px;padding:0 46px 0 16px;border-radius:32px;background:var(--ink);color:#fff;font-size:14px;font-weight:500}
+.nbtn.nb-ink .nb-b{left:calc(100% - 38px);background:#fff}
+.nbtn.nb-ink .nb-a{right:15px;width:12px;height:12px;margin-top:-6px;color:var(--ink)}
+.nbtn.nb-ink:hover .nb-b,.nbtn.nb-ink:focus-visible .nb-b{left:4px}
+.nbtn.nb-ink:hover .nb-t,.nbtn.nb-ink:focus-visible .nb-t{color:var(--ink)}
+.nbtn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.nv-cta.nbtn:hover,.pn-cta.nbtn:hover{background:var(--red)}
+/* Botón Login (contorno negro, se rellena al pasar el cursor) */
+.nv-acts{display:flex;align-items:center;gap:8px}
+.nbtn.nb-line{height:42px;padding:0 46px 0 16px;border-radius:32px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);font-size:14px;font-weight:500;letter-spacing:-.01em}
+.nbtn.nb-line .nb-b{left:calc(100% - 38px);background:var(--ink)}
+.nbtn.nb-line .nb-a{right:15px;width:12px;height:12px;margin-top:-6px;color:#fff}
+.nbtn.nb-line.nb-sm{height:38px;padding:0 42px 0 15px}
+.nbtn.nb-line.nb-sm .nb-b{left:calc(100% - 34px)}
+.nbtn.nb-line.nb-sm .nb-a{right:13px}
+.nbtn.nb-line:hover .nb-b,.nbtn.nb-line:focus-visible .nb-b{left:4px}
+.nbtn.nb-line:hover .nb-t,.nbtn.nb-line:focus-visible .nb-t{color:#fff}
+.pn-r .pn-login{margin-left:4px}
+.pn-cta-row .pn-lm{display:none}
+/* pn-wide: la pastilla crece para que quepa Login */
+@media (min-width:601px){html.pn-on .pn{width:min(580px,calc(100% - 32px))}html.pn-on .pn.open{width:min(620px,calc(100% - 32px))}}
+@media (max-width:1100px){.nv-right .nv-login{display:none}.nv-links .nv-lm{margin-top:6px;font-size:14px;letter-spacing:-.01em;padding:0 46px 0 16px}}
+@media (min-width:1101px){.nv-links .nv-lm{display:none}}
+@media (max-width:600px){.pn-r .pn-login{display:none}.pn-cta-row .pn-lm{display:inline-flex}}
+/* nv-flow: logo, enlaces y botones en fila, sin taparse */
+.nv-acts{gap:4px}
+.pn-r .pn-login{margin-left:0}
+@media (min-width:1101px){
+  .nv-in{justify-content:space-between;gap:20px}
+  .nv-logo{position:static;transform:none;flex:none}
+  .nv-links{flex:1 1 auto;justify-content:center;min-width:0}
+  .nv-right{position:static;transform:none;gap:14px;flex:none}
+}
+@media (min-width:1101px) and (max-width:1320px){.nv-links{gap:18px}.nv-links>a{font-size:14.5px}}
+
+@media (prefers-reduced-motion:reduce){.nbtn .nb-b,.nbtn .nb-t,.nbtn .nb-a svg{transition:none}}
+/* toda zona pulsable muestra la mano */
+button:not(:disabled),[type=submit],select,label.nl-chk,label.chk,.qdd-b,[role=tab],[role=option],[role=menuitem]{cursor:pointer}
+/* ===== Ajustes para móvil ===== */
+@media (max-width:600px){
+  html.pn-on .pn,html.pn-on .pn.open{width:calc(100% - 24px)}
+  .pn-r .pn-cta{display:none}
+  .pn-top{padding:0 6px 0 14px}
+  .wa-fab{width:52px;height:52px;right:14px;bottom:14px}
+  /* newsletter: el botón baja debajo del correo */
+  .nl-row{flex-wrap:wrap;border-radius:18px;padding:8px}
+  .nl-row input{flex:1 1 100%;height:46px}
+  .nl-row .qcall{width:100%;justify-content:center}
+  .nlh-in,.rn-in{padding:24px 20px}
+  /* «Lo que cubrimos»: dibujo arriba, texto debajo, sin recortes */
+  .sv-cover .cv,.sv-cover .cv:nth-child(n+4){aspect-ratio:auto;display:block;min-height:0;padding:12px 16px 18px}
+  .cv-ill{position:relative!important;left:auto!important;top:auto!important;transform:none!important;display:block;width:86%!important;max-width:280px!important;margin:4px auto 10px}
+  .cv-m{display:block!important;margin:8px 0 0;color:#555;font-size:14.5px;line-height:1.5}
+  .cv-hv{display:none!important}
+  /* blog: filtros en varias líneas */
+  .bfoot{flex-wrap:wrap!important}
+  .btabs{flex:1 1 100%!important;gap:4px 16px!important}
+  .bmeta{flex:1 1 100%!important;justify-content:space-between}
+  .btypes{gap:6px 16px}
+  /* páginas de país: más sombra bajo el texto */
+  .ph{min-height:0;height:auto!important;padding:20px 20px 24px;gap:120px}
+  .ph::after{background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.15) 30%,rgba(0,0,0,.72) 62%,rgba(0,0,0,.85) 100%)!important}
+  .ph-top{flex-direction:column;align-items:flex-start;gap:10px}
+  .ph h1{font-size:44px}
+  /* revista: portada dentro de la pantalla */
+  .cover{max-width:250px;transform:rotate(-2deg)}
+  .cv-stamp{right:-6px}
+  /* títulos grandes un poco más contenidos */
+  .sx-hero h1,.bh h1,.rh h1,.fp h1,.in-hero h1,.ct h1,.pz h1{font-size:38px}
+  .sv-red h1,.nh h1{font-size:36px}
+  /* tablas y filas anchas: desplazamiento lateral solo dentro de su caja */
+  .cmp-wrap,.tbl{-webkit-overflow-scrolling:touch}
+}
+</style>
+<link rel="stylesheet" href="calculadora/calculadora.css">
+<link rel="stylesheet" href="calculadora/imcalc.css">
+</head>
+<body>
+<!-- Pantalla de carga: el logo se llena de tinta mientras «trabaja» (una vez por sesión, al entrar o recargar) -->
+<style>
+html.ink-on body{overflow:hidden}
+.inkov{position:fixed;inset:0;z-index:10001;background:#fff;display:grid;place-items:center;transition:opacity .45s ease,visibility 0s .45s}
+.inkov.out{opacity:0;visibility:hidden}
+html.ink-on #n8n-chat,html.ink-on .wa-fab,html.ink-on .cha{visibility:hidden}
+.ink-box{display:flex;flex-direction:column;align-items:center;gap:26px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.inkov.out .ink-box{transform:scale(1.05)}
+.ink{position:relative;width:min(420px,72vw);aspect-ratio:1181/200;overflow:hidden}
+.ink img{position:absolute;left:0;bottom:0;width:100%;height:auto;display:block}
+.ink-base{opacity:.09;filter:grayscale(1)}
+/* el llenado (mismo look de antes, pero movido por CSS para que no se trabe mientras carga la página) */
+.ink-liq{position:absolute;inset:0;overflow:hidden;transform:translateY(100%);will-change:transform;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='10' viewBox='0 0 60 10'%3E%3Cpath d='M0 6 C10 0 20 0 30 6 S50 12 60 6 V10 H0Z'/%3E%3C/svg%3E") 0 0/60px 10px repeat-x,linear-gradient(#000,#000) 0 9px/100% calc(100% - 9px) no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='10' viewBox='0 0 60 10'%3E%3Cpath d='M0 6 C10 0 20 0 30 6 S50 12 60 6 V10 H0Z'/%3E%3C/svg%3E") 0 0/60px 10px repeat-x,linear-gradient(#000,#000) 0 9px/100% calc(100% - 9px) no-repeat;
+  animation:inkUp var(--d,3500ms) cubic-bezier(.4,.05,.55,.95) forwards,inkWave .9s linear infinite}
+.ink-liq img{transform:translateY(-100%);will-change:transform;animation:inkDn var(--d,3500ms) cubic-bezier(.4,.05,.55,.95) forwards}
+@keyframes inkWave{to{-webkit-mask-position:60px 0,0 9px;mask-position:60px 0,0 9px}}
+@keyframes inkUp{to{transform:none}}
+@keyframes inkDn{to{transform:none}}
+.ink-st{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font:500 15px/1 "Google Sans Flex",Arial,sans-serif;letter-spacing:-.01em;color:#454545;min-height:20px}
+.ink-st b{font-weight:600;color:#d92c2c;font-variant-numeric:tabular-nums;font-size:13px}
+.ink-lb{display:inline-grid;justify-items:center}
+.ink-lb em{grid-area:1/1;font-style:normal;opacity:0;animation:lbShow .7s linear both}
+.ink-lb em:nth-child(2){animation-delay:.7s}.ink-lb em:nth-child(3){animation-delay:1.4s}.ink-lb em:nth-child(4){animation-delay:2.1s}.ink-lb em:nth-child(5){animation-delay:2.8s}
+.ink-lb em:nth-child(6){animation:lbLast .3s 3.5s linear both}
+@keyframes lbShow{0%{opacity:0;transform:translateY(5px)}14%,86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-3px)}}
+@keyframes lbLast{0%{opacity:0;transform:translateY(5px)}50%,100%{opacity:1;transform:none}}
+.ink-bar{width:min(420px,72vw);height:3px;border-radius:3px;background:#eef0f3;overflow:hidden;margin-top:-12px}
+.ink-bar i{display:block;height:100%;width:100%;background:#d92c2c;transform:scaleX(0);transform-origin:0 50%;animation:inkUp var(--d,3500ms) cubic-bezier(.4,.05,.55,.95) forwards}
+/* toda zona pulsable muestra la mano */
+button:not(:disabled),[type=submit],select,label.nl-chk,label.chk,.qdd-b,[role=tab],[role=option],[role=menuitem]{cursor:pointer}
+</style>
+<script>
+(() => {
+  try {
+    const h = document.documentElement, nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+    const ext = !document.referrer || new URL(document.referrer).host !== location.host;
+    let seen = false; try { seen = sessionStorage.getItem('im-intro') === '1'; } catch(e){}
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !(nav === 'reload' || (ext && !seen))) return;
+    let lang = 'es'; try { lang = localStorage.getItem('im-lang') || 'es'; } catch(e){}
+    const T = {es:['Reclutando talento…','Contratando a tu equipo…','Calculando la nómina…','Tramitando visas…','Abriendo tu empresa…','Todo listo'],
+               en:['Recruiting talent…','Hiring your team…','Running payroll…','Processing visas…','Opening your company…','All set'],
+               pt:['Recrutando talentos…','Contratando sua equipe…','Calculando a folha…','Tramitando vistos…','Abrindo sua empresa…','Tudo pronto'],
+               fr:['Recrutement des talents…','Embauche de votre équipe…','Calcul de la paie…','Traitement des visas…','Création de votre société…','Tout est prêt']}[lang] || [];
+    const D = 3500;
+    h.classList.add('ink-on');
+    const ov = document.createElement('div'); ov.className = 'inkov'; ov.setAttribute('aria-hidden', 'true'); ov.style.setProperty('--d', D + 'ms');
+    ov.innerHTML = '<div class="ink-box"><div class="ink"><img class="ink-base" src="img/logo-color.png" alt=""><div class="ink-liq"><img src="img/logo-color.png" alt=""></div></div><div class="ink-bar"><i></i></div><div class="ink-st"><b>0%</b><span class="ink-lb">' + T.map(x => '<em>' + x + '</em>').join('') + '</span></div></div>';
+    const put = () => document.body.appendChild(ov);
+    document.body ? put() : addEventListener('DOMContentLoaded', put);
+    const pct = ov.querySelector('.ink-st b'), liq = ov.querySelector('.ink-liq'), t0 = performance.now();
+    const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+    // todo lo que se mueve va por CSS (no se traba aunque la página esté cargando); aquí solo el % y el cierre
+    const prog = () => { const a = liq.getAnimations && liq.getAnimations()[0]; return a && a.currentTime != null ? a.currentTime / D : (performance.now() - t0) / D; };
+    let closed = false;
+    const close = () => { if (closed) return; closed = true; ov.classList.add('out'); h.classList.remove('ink-on'); try { sessionStorage.setItem('im-intro', '1'); } catch(e){} setTimeout(() => ov.remove(), 500); };
+    const fill = () => { const m = getComputedStyle(liq).transform, H = liq.offsetHeight; if (!H || !m || m === 'none') return 1; const ty = +m.split(',')[5].replace(')', ''); return Math.min(1, Math.max(0, 1 - ty / H)); };
+    const tick = () => { const t = Math.min(1, Math.max(0, prog())); pct.textContent = Math.round(fill() * 100) + '%'; if (t < 1) setTimeout(tick, 40); else setTimeout(close, 650); };
+    tick(); setTimeout(close, D + 2500);
+  } catch(e){}
+})();
+</script>
+
+
+<header class="nv" id="nv">
+  <div class="nv-in">
+    <a class="nv-logo" href="index.html" aria-label="Intermediano"><img src="img/logo-color.png" alt="Intermediano" width="236" height="40"></a>
+    <nav class="nv-links" id="nv-links" aria-label="Principal">
+      <a href="servicios.html" data-menu="servicios" aria-haspopup="true" aria-expanded="false" aria-controls="mega-servicios" data-i18n="nv_svc">Servicios</a>
+      <a href="paises.html" data-menu="paises" aria-haspopup="true" aria-expanded="false" aria-controls="mega-paises" data-i18n="nv_where">Dónde estamos</a>
+      <a href="nosotros.html" data-i18n="nv_about">Nosotros</a>
+      <a href="articulos.html" data-menu="articulos" aria-haspopup="true" aria-expanded="false" aria-controls="mega-articulos" data-i18n="nv_ins">Insights</a>
+      <a href="preguntas-frecuentes.html" data-i18n="nv_faq">FAQ</a>
+      <a href="https://recruitment.intermediano.com/job-openings" target="_blank" rel="noopener" data-i18n="nv_jobs">Empleo</a>
+      <div class="nv-acts"><a class="nv-cta nbtn nb-red" href="contacto.html"><i class="nb-b" aria-hidden="true"></i><span class="nb-t" data-i18n="nv_cta">Contáctanos</span><span class="nb-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="nv-lm nbtn nb-line" href="acceso.html"><i class="nb-b" aria-hidden="true"></i><span class="nb-t" data-i18n="nv_login">Login</span><span class="nb-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </nav>
+    <div class="nv-right">
+      <div class="lsel">
+        <button type="button" class="lsel-b" aria-haspopup="true" aria-expanded="false"><svg class="lsel-g" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>ES</span></button>
+        <ul class="lsel-l">
+          <li><a href="#" lang="en" hreflang="en"><img src="img/flags/us.svg" alt=""><span><b>United States</b> – English</span><svg class="lsel-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="#" lang="es" hreflang="es" aria-current="true"><svg class="lsel-g" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span><b>América Latina</b> – Español</span><svg class="lsel-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="#" lang="fr" hreflang="fr"><img src="img/flags/ca.svg" alt=""><span><b>Canada</b> – Français</span><svg class="lsel-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="#" lang="pt" hreflang="pt"><img src="img/flags/br.svg" alt=""><span><b>Brasil</b> – Português</span><svg class="lsel-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li>
+        </ul>
+      </div>
+      <a class="nv-cta nbtn nb-red" href="contacto.html"><i class="nb-b" aria-hidden="true"></i><span class="nb-t" data-i18n="nv_cta">Contáctanos</span><span class="nb-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="nv-login nbtn nb-line" href="acceso.html"><i class="nb-b" aria-hidden="true"></i><span class="nb-t" data-i18n="nv_login">Login</span><span class="nb-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+      <button type="button" class="nv-menu" aria-expanded="false" aria-controls="nv-links"><span data-i18n="nv_menu">Menú</span><i aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="pn-backdrop" aria-hidden="true"></div>
+<div class="pn" id="pn">
+  <div class="pn-top"><a class="pn-logo" href="index.html" aria-label="Intermediano"><img src="img/logo-color.png" alt="" width="236" height="40"></a>
+    <div class="pn-r"><a class="pn-cta nbtn nb-red nb-sm" href="contacto.html"><i class="nb-b" aria-hidden="true"></i><span class="nb-t">Contáctanos</span><span class="nb-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="pn-login nbtn nb-line nb-sm" href="acceso.html"><i class="nb-b" aria-hidden="true"></i><span class="nb-t" data-i18n="nv_login">Login</span><span class="nb-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><button type="button" class="pn-btn" aria-expanded="false" aria-controls="pn-body"><span class="l1" data-i18n="nv_menu">Menú</span><span class="l2" data-i18n="pn_close">Cerrar</span><span class="pn-ic" aria-hidden="true"><i></i><i></i></span></button></div></div>
+  <div class="pn-body" id="pn-body"><div class="pn-in" role="navigation">
+    <ul class="pn-list">
+      <li style="--i:0"><button type="button" class="pn-it pn-acc" aria-expanded="false"><span data-i18n="nv_svc">Servicios</span><svg class="pn-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="pn-sub"><div class="pn-sub-in"><a href="eor.html" data-i18n="nv_s1">Employer of Record</a><a href="nomina.html" data-i18n="nv_s2">Outsourcing de nómina</a><a href="reclutamiento.html" data-i18n="nv_s3">Reclutamiento</a><a href="desarrollo-negocio.html" data-i18n="nv_s4">Desarrollo de negocio</a><a href="movilidad.html" data-i18n="nv_s5">Plataforma de movilidad</a><a class="pn-all" href="servicios.html" data-i18n="nv_svc_all">Ver todos los servicios →</a></div></div></li>
+      <li style="--i:1"><button type="button" class="pn-it pn-acc" aria-expanded="false"><span data-i18n="nv_where">Dónde estamos</span><svg class="pn-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="pn-sub"><div class="pn-sub-in pn-flags"><a href="pais-mexico.html"><img src="img/flags/mx.svg" alt=""><span data-cc="mx">México</span></a><a href="pais-brasil.html"><img src="img/flags/br.svg" alt=""><span data-cc="br">Brasil</span></a><a href="pais-canada.html"><img src="img/flags/ca.svg" alt=""><span data-cc="ca">Canadá</span></a><a href="pais-chile.html"><img src="img/flags/cl.svg" alt=""><span data-cc="cl">Chile</span></a><a href="pais-colombia.html"><img src="img/flags/co.svg" alt=""><span data-cc="co">Colombia</span></a><a href="pais-costa-rica.html"><img src="img/flags/cr.svg" alt=""><span data-cc="cr">Costa Rica</span></a><a href="pais-ecuador.html"><img src="img/flags/ec.svg" alt=""><span data-cc="ec">Ecuador</span></a><a href="pais-peru.html"><img src="img/flags/pe.svg" alt=""><span data-cc="pe">Perú</span></a><a href="pais-uruguay.html"><img src="img/flags/uy.svg" alt=""><span data-cc="uy">Uruguay</span></a><a href="pais-hong-kong.html"><img src="img/flags/hk.svg" alt=""><span data-cc="hk">Hong Kong</span></a><a class="pn-all" href="paises.html" data-i18n="nv_where_all">Ver el mapa completo →</a></div></div></li>
+      <li style="--i:2"><a class="pn-it" href="nosotros.html" data-i18n="nv_about">Nosotros</a></li>
+      <li style="--i:3"><button type="button" class="pn-it pn-acc" aria-expanded="false"><span data-i18n="nv_ins">Insights</span><svg class="pn-ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="pn-sub"><div class="pn-sub-in"><a href="blog.html" data-i18n="nv_blog">Blog</a><a href="revistas.html" data-i18n="nv_mag">Revistas</a><a href="calculadora.html" data-i18n="nv_calc">Calculadora de costos</a><a class="pn-all" href="articulos.html" data-i18n="nv_ins_all">Ver todo Insights →</a></div></div></li>
+      <li style="--i:4"><a class="pn-it" href="preguntas-frecuentes.html" data-i18n="nv_faq">FAQ</a></li>
+      <li style="--i:5"><a class="pn-it" href="https://recruitment.intermediano.com/job-openings" target="_blank" rel="noopener" data-i18n="nv_jobs">Empleo</a></li>
+    </ul>
+    <div class="pn-cta-row" style="--i:5">
+      <a class="nbtn nb-ink" href="#agenda"><i class="nb-b" aria-hidden="true"></i><span class="nb-t" data-i18n="q_call">Agenda una llamada</span><span class="nb-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="pn-lm nbtn nb-line" href="acceso.html"><i class="nb-b" aria-hidden="true"></i><span class="nb-t" data-i18n="nv_login">Login</span><span class="nb-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="pn-b pn-b-wa" href="https://wa.me/5521968971176" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.5 5.8 1.5 7 0 12.6-5.6 12.6-12.5S23 3 16 3zm0 22.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.4 1.2 1.2-4.3-.3-.4a10.2 10.2 0 0 1-1.6-5.5C5.4 9.8 10.1 5.2 16 5.2s10.6 4.6 10.6 10.3S21.9 25.8 16 25.8zm5.8-7.6c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.7 3.2 1.3 3.2.9 3.8.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg></a>
+    </div>
+    <div class="pn-foot"><small data-i18n="pn_write">Escríbenos</small> <a href="mailto:info@intermediano.com">info@intermediano.com</a></div>
+  </div></div>
+</div>
+
+<div class="mega-backdrop" aria-hidden="true"></div>
+
+<div class="mega" id="mega-servicios" role="region">
+  <div class="mx">
+    <div><h3 class="mx-t" data-i18n="nv_svc">Servicios</h3><p class="mx-d" data-i18n="nv_svc_d">Del primer contrato a la última nómina.</p></div>
+    <div class="mx-r">
+      <div class="mx-list">
+        <a href="eor.html" data-i18n="nv_s1">Employer of Record</a>
+        <a href="nomina.html" data-i18n="nv_s2">Outsourcing de nómina</a>
+        <a href="reclutamiento.html" data-i18n="nv_s3">Reclutamiento</a>
+        <a href="desarrollo-negocio.html" data-i18n="nv_s4">Desarrollo de negocio</a>
+        <a href="movilidad.html" data-i18n="nv_s5">Plataforma de movilidad</a>
+      </div>
+      <a class="mx-all" href="servicios.html" data-i18n="nv_svc_all">Ver todos los servicios →</a>
+    </div>
+  </div>
+</div>
+
+<div class="mega" id="mega-paises" role="region">
+  <div class="mx">
+    <div><h3 class="mx-t" data-i18n="nv_where">Dónde estamos</h3><p class="mx-d" data-i18n="nv_where_d">Oficina propia en 10 países de América y Asia.</p></div>
+    <div class="mx-r">
+      <div class="mx-list mx-flags">
+        <a href="pais-mexico.html"><img src="img/flags/mx.svg" alt=""><span data-cc="mx">México</span></a>
+        <a href="pais-brasil.html"><img src="img/flags/br.svg" alt=""><span data-cc="br">Brasil</span></a>
+        <a href="pais-canada.html"><img src="img/flags/ca.svg" alt=""><span data-cc="ca">Canadá</span></a>
+        <a href="pais-chile.html"><img src="img/flags/cl.svg" alt=""><span data-cc="cl">Chile</span></a>
+        <a href="pais-colombia.html"><img src="img/flags/co.svg" alt=""><span data-cc="co">Colombia</span></a>
+        <a href="pais-costa-rica.html"><img src="img/flags/cr.svg" alt=""><span data-cc="cr">Costa Rica</span></a>
+        <a href="pais-ecuador.html"><img src="img/flags/ec.svg" alt=""><span data-cc="ec">Ecuador</span></a>
+        <a href="pais-peru.html"><img src="img/flags/pe.svg" alt=""><span data-cc="pe">Perú</span></a>
+        <a href="pais-uruguay.html"><img src="img/flags/uy.svg" alt=""><span data-cc="uy">Uruguay</span></a>
+        <a href="pais-hong-kong.html"><img src="img/flags/hk.svg" alt=""><span data-cc="hk">Hong Kong</span></a>
+      </div>
+      <a class="mx-all" href="paises.html" data-i18n="nv_where_all">Ver el mapa completo →</a>
+    </div>
+  </div>
+</div>
+
+<div class="mega" id="mega-articulos" role="region">
+  <div class="mx">
+    <div><h3 class="mx-t" data-i18n="nv_ins">Insights</h3><p class="mx-d" data-i18n="nv_ins_d">Guías, normativa, la revista mensual y la calculadora de costos.</p></div>
+    <div class="mx-r">
+      <div class="mx-list">
+        <a href="blog.html" data-i18n="nv_blog">Blog</a>
+        <a href="revistas.html" data-i18n="nv_mag">Revistas</a><a class="mx-calc" href="calculadora.html"><span data-i18n="nv_calc">Calculadora de costos</span><small data-i18n="nv_calc_d">Calcula el costo anual de contratar a una persona en otro país.</small></a>
+      </div>
+      <a class="mx-all" href="articulos.html" data-i18n="nv_ins_all">Ver todo Insights →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const hd = document.getElementById('nv');
+  const trigs = [...hd.querySelectorAll('[data-menu]')];
+  const panels = [...document.querySelectorAll('.mega')];
+  const wide = () => matchMedia('(min-width:1101px)').matches;
+  let timer;
+
+  // Desplegables: se abren al pasar el ratón o con el teclado
+  const show = k => {
+    clearTimeout(timer);
+    panels.forEach(p => p.classList.toggle('on', p.id === 'mega-' + k));
+    trigs.forEach(t => t.setAttribute('aria-expanded', t.dataset.menu === k));
+    document.body.classList.toggle('mega-open', !!k);
+  };
+  const close = () => { clearTimeout(timer); timer = setTimeout(() => show(null), 140); };
+  trigs.forEach(t => {
+    t.addEventListener('pointerenter', () => wide() && show(t.dataset.menu));
+    t.addEventListener('focus', () => wide() && show(t.dataset.menu));
+  });
+  hd.querySelectorAll('.nv-links>a:not([data-menu])').forEach(a => a.addEventListener('pointerenter', () => show(null)));
+  hd.addEventListener('pointerleave', close);
+  panels.forEach(p => { p.addEventListener('pointerenter', () => clearTimeout(timer)); p.addEventListener('pointerleave', close); });
+  document.querySelector('.mega-backdrop').addEventListener('pointerenter', close);   // con retardo: cruzar el hueco entre la barra y el desplegable ya no lo cierra
+  document.addEventListener('focusin', e => { if (!e.target.closest('[data-menu], .mega')) show(null); });
+
+  // Selector de idioma
+  const ls = hd.querySelector('.lsel'), lb = ls.querySelector('.lsel-b');
+  const setLang = o => { ls.classList.toggle('open', o); lb.setAttribute('aria-expanded', o); };
+  lb.addEventListener('click', e => { e.stopPropagation(); setLang(!ls.classList.contains('open')); });
+  document.addEventListener('click', e => { if (!ls.contains(e.target)) setLang(false); });
+
+  // Menú en pantallas estrechas
+  const mb = hd.querySelector('.nv-menu');
+  mb.addEventListener('click', () => { const o = hd.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    show(null); setLang(false); hd.classList.remove('open'); mb.setAttribute('aria-expanded', false);
+  });
+
+  // Pastilla flotante: aparece al bajar, cuando la barra de arriba ya no se ve
+  const pn = document.getElementById('pn'), pb = pn.querySelector('.pn-btn'), root = document.documentElement;
+  let pOpen = false;
+  const accs = [...pn.querySelectorAll('.pn-acc')];
+  const accSet = (btn, o) => { btn.setAttribute('aria-expanded', o); btn.nextElementSibling.querySelectorAll('a').forEach(a => a.tabIndex = (o && pOpen) ? 0 : -1); };
+  const pSet = o => { pOpen = o; pn.classList.toggle('open', o); root.classList.toggle('pn-open', o); pb.setAttribute('aria-expanded', o);
+    pn.querySelectorAll('.pn-body a, .pn-body button').forEach(a => a.tabIndex = o ? 0 : -1);
+    accs.forEach(x => accSet(x, false)); };
+  // los apartados con subapartados se despliegan en lugar de navegar (uno abierto a la vez)
+  accs.forEach(btn => btn.addEventListener('click', () => { const o = btn.getAttribute('aria-expanded') !== 'true'; accs.forEach(x => accSet(x, x === btn && o)); }));
+  pSet(false);
+  pb.addEventListener('click', () => pSet(!pOpen));
+  document.addEventListener('click', e => { if (pOpen && !pn.contains(e.target)) pSet(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && pOpen) { pSet(false); pb.focus(); } });
+  const pOn = () => { const c = scrollY > 90; if (c === root.classList.contains('pn-on')) return;
+    root.classList.toggle('pn-on', c); if (c) { show(null); setLang(false); hd.classList.remove('open'); } else pSet(false); };
+  addEventListener('scroll', pOn, {passive:true}); pOn();
+})();
+</script>
+
+
+<main class="cc" id="cc">
+  <nav class="crumb" aria-label="Ruta"><a href="index.html">Inicio</a> / <span aria-current="page">Calculadora de costo de contratación</span></nav>
+  <section class="cc-intro">
+    <div>
+    <h1>Calculadora de costo de contratación</h1>
+    <p>Lo que paga la empresa por emplear a una persona va mucho más allá del salario. Elige un país y un sueldo para ver una estimación del costo anual para la empresa, lo que recibe la persona y lo que costaría una desvinculación.</p>
+    </div>
+    <div class="imc" aria-hidden="true"><div class="imc-body"><div class="imc-top"><img src="img/logo-im.png" alt=""><span><i></i><i></i></span></div><div class="imc-screen"><span class="imc-v">8.000</span><span class="imc-v">30.000</span><span class="imc-v">1.500.000</span></div><div class="imc-keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+  </section>
+
+  <div class="cc-layout">
+    <form class="cc-panel cc-entrada" id="cc-form" autocomplete="off">
+      <h2>Datos de la contratación</h2>
+      <label class="cc-campo">
+        <span>País</span>
+        <select id="cc-pais"></select>
+      </label>
+      <div class="cc-campo">
+        <span id="cc-salario-etq">Salario mensual bruto</span>
+        <div class="cc-salario-fila">
+          <input id="cc-salario" type="text" inputmode="numeric" placeholder="0" aria-labelledby="cc-salario-etq">
+          <select id="cc-moneda-salario" aria-label="Moneda del salario"></select>
+        </div>
+        <small class="cc-nota-campo" id="cc-salario-nota" hidden></small>
+      </div>
+      <label class="cc-campo">
+        <span>Número de personas</span>
+        <input id="cc-personas" type="text" inputmode="numeric" value="1" maxlength="4" aria-describedby="cc-personas-nota">
+        <small class="cc-nota-campo" id="cc-personas-nota" hidden>Calculado con el mismo salario para todas las personas.</small>
+      </label>
+      <label class="cc-campo">
+        <span>Ver los importes en</span>
+        <select id="cc-moneda"></select>
+        <small class="cc-nota-campo" id="cc-cambio-nota" hidden></small>
+      </label>
+      <label class="cc-campo cc-solo-cl" hidden>
+        <span>Tipo de contrato</span>
+        <select id="cc-contrato">
+          <option value="indefinido">Indefinido</option>
+          <option value="plazo_fijo">Plazo fijo</option>
+        </select>
+      </label>
+      <label class="cc-check cc-solo-cl" hidden>
+        <input id="cc-gratificacion" type="checkbox" checked>
+        <span>Se paga la gratificación legal (artículo 50)</span>
+      </label>
+      <p class="cc-ayuda" id="cc-ayuda-pais"></p>
+      <p class="cc-ayuda cc-actualizado" id="cc-actualizado"></p>
+      <div class="cc-entrada-botones">
+        <a class="cc-btn cc-js-contacto" href="contacto.html"><i class="cc-btn-b" aria-hidden="true"></i><span class="cc-btn-t">Pedir una propuesta</span><span class="cc-btn-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <button class="cc-btn cc-btn-line cc-js-imprimir" type="button"><i class="cc-btn-b" aria-hidden="true"></i><span class="cc-btn-t">Descargar PDF</span><span class="cc-btn-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      </div>
+    </form>
+
+    <div class="cc-salida" id="cc-salida">
+      <div class="cc-aviso" id="cc-aviso" hidden></div>
+
+      <section class="cc-panel cc-total">
+        <p class="cc-total-etiqueta" id="cc-total-etiqueta">Costo total anual para la empresa</p>
+        <p class="cc-total-cifra" id="cc-total"></p>
+        <p class="cc-total-sub" id="cc-total-sub"></p>
+      </section>
+
+      <section class="cc-panel">
+        <h2>Cómo se reparte el costo</h2>
+        <div class="cc-bloques" id="cc-bloques"></div>
+        <p class="cc-nota cc-especialista">Valores aproximados. El desglose completo lo prepara un especialista de Intermediano.</p>
+      </section>
+
+      <section class="cc-panel">
+        <h2>Lo que recibe la persona<span class="cc-pp"></span></h2>
+        <p class="cc-neto" id="cc-neto"></p>
+        <p class="cc-nota">Salario neto mensual aproximado, después de sus aportes a la seguridad social y del impuesto sobre la renta. Puede variar según su situación familiar y sus deducciones.</p>
+      </section>
+
+      <section class="cc-panel">
+        <h2>Costo de una desvinculación sin causa<span class="cc-pp"></span></h2>
+        <p class="cc-nota">Pagos legales por terminar el contrato según los años de servicio. No incluye juicios ni recargos.</p>
+        <div id="cc-desvinculacion"></div>
+      </section>
+
+      <section class="cc-panel cc-limites">
+        <h2>Qué no incluye esta estimación</h2>
+        <ul id="cc-limites"></ul>
+        <p class="cc-nota" id="cc-vigencia"></p>
+      </section>
+
+      <section class="cc-panel cc-comparacion" aria-labelledby="cc-comp-titulo">
+        <h2 id="cc-comp-titulo">Empresa propia o Employer of Record</h2>
+        <p class="cc-nota">El costo de emplear a la persona es el mismo en los dos casos. La diferencia está en todo lo que hay alrededor.</p>
+        <div class="cc-comp-tabla">
+          <table class="cc-comp">
+            <thead><tr><td></td><th scope="col">Empresa propia</th><th scope="col">Con Employer of Record</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Antes de contratar</th><td data-cc-col="Empresa propia">Crear la entidad legal: registros, documentación y cuenta bancaria en el país.</td><td data-cc-col="Con Employer of Record">Nada: Intermediano es el empleador legal en el país.</td></tr>
+            <tr><th scope="row">Tiempo para empezar</th><td data-cc-col="Empresa propia">Depende de los trámites para constituir la empresa.</td><td data-cc-col="Con Employer of Record">Mucho más rápido, porque no hace falta crear una entidad.</td></tr>
+            <tr><th scope="row">Nómina, aportes e impuestos</th><td data-cc-col="Empresa propia">A cargo de tu empresa o de un proveedor local.</td><td data-cc-col="Con Employer of Record">Los gestiona Intermediano cada mes.</td></tr>
+            <tr><th scope="row">Cumplimiento laboral</th><td data-cc-col="Empresa propia">A cargo de tu empresa.</td><td data-cc-col="Con Employer of Record">Contratos según la ley local y seguimiento de los cambios normativos.</td></tr>
+            <tr><th scope="row">Costos fijos de la empresa</th><td data-cc-col="Empresa propia">Contabilidad, asesoría legal y fiscal, domicilio y sistemas de nómina.</td><td data-cc-col="Con Employer of Record">Un presupuesto personalizado según el país y el número de personas.</td></tr>
+            <tr><th scope="row">Desvinculación</th><td data-cc-col="Empresa propia">La gestiona tu empresa.</td><td data-cc-col="Con Employer of Record">La gestiona Intermediano, conforme a la ley de cada país.</td></tr>
+            <tr><th scope="row">Si más adelante quieres tu propia empresa</th><td data-cc-col="Empresa propia">Ya la tienes.</td><td data-cc-col="Con Employer of Record">Te acompañamos a crearla y a traspasar a tu equipo.</td></tr>
+            <tr><th scope="row">Costo de emplear a la persona</th><td data-cc-col="Empresa propia">El de esta calculadora.</td><td data-cc-col="Con Employer of Record">El mismo: las cargas sociales no cambian.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="cc-panel cc-cta">
+        <div>
+          <h2>Contratar sin crear una entidad</h2>
+          <p>Con Employer of Record, Intermediano contrata a la persona de forma legal en su país y se encarga de la nómina, los aportes y el cumplimiento. Un especialista te prepara una propuesta a tu medida.</p>
+        </div>
+        <div class="cc-cta-botones">
+          <a class="cc-btn cc-js-contacto" href="contacto.html"><i class="cc-btn-b" aria-hidden="true"></i><span class="cc-btn-t">Pedir una propuesta</span><span class="cc-btn-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <button class="cc-btn cc-btn-line cc-js-imprimir" type="button"><i class="cc-btn-b" aria-hidden="true"></i><span class="cc-btn-t">Descargar PDF</span><span class="cc-btn-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        </div>
+      </section>
+    </div>
+  </div>
+  <p class="cc-pie">Estimación informativa basada en la normativa vigente. No sustituye el asesoramiento legal ni fiscal de un profesional local.</p>
+</main>
+
+<dialog class="cc-modal" id="cc-modal-pdf" aria-labelledby="cc-modal-titulo">
+  <form id="cc-form-pdf" method="dialog" novalidate>
+    <h2 id="cc-modal-titulo">Descargar la estimación en PDF</h2>
+    <p class="cc-nota" id="cc-modal-intro">Escribe tus datos. El PDF se descarga al instante y también te lo enviamos por correo.</p>
+    <label class="cc-campo">
+      <span>Nombre</span>
+      <input id="cc-f-nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required>
+    </label>
+    <label class="cc-campo">
+      <span>Empresa</span>
+      <input id="cc-f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="120" required>
+    </label>
+    <label class="cc-campo">
+      <span>Correo de empresa</span>
+      <input id="cc-f-correo" name="correo" type="text" inputmode="email" autocomplete="email" maxlength="254" required>
+    </label>
+    <label class="cc-trampa" aria-hidden="true">Web <input id="cc-f-web" name="web" type="text" tabindex="-1" autocomplete="off"></label>
+    <!-- PENDIENTE: texto legal definitivo de la casilla de consentimiento (este es provisional). -->
+    <label class="cc-check">
+      <input id="cc-f-consent" type="checkbox">
+      <span>Autorizo a Intermediano a enviarme este PDF y a enviarme información comercial por correo.</span>
+    </label>
+    <p class="cc-error" id="cc-modal-error" role="alert" hidden></p>
+    <p class="cc-exito" id="cc-modal-exito" role="status" hidden></p>
+    <div class="cc-modal-botones">
+      <button class="cc-btn " type="submit" id="cc-modal-enviar"><i class="cc-btn-b" aria-hidden="true"></i><span class="cc-btn-t">Descargar y enviar por correo</span><span class="cc-btn-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      <button class="cc-btn cc-btn-line" type="button" id="cc-modal-cerrar"><i class="cc-btn-b" aria-hidden="true"></i><span class="cc-btn-t">Cancelar</span><span class="cc-btn-a" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="ft">
+  <div class="ft-in">
+    <div class="ft-cols">
+      <div><img class="ft-logo" src="img/logo-blanco.png" alt="Intermediano" width="236" height="40"><p class="ft-lema">Global People. Local Impact.</p><p class="ft-desc">Employer of Record, nómina, reclutamiento y desarrollo de negocio.</p><ul class="ft-soc"><li><a href="https://www.facebook.com/people/Intermediano-Inc/61557440275159/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 128 1536 1536" aria-hidden="true"><path d="M1248 128q119 0 203.5 84.5T1536 416v960q0 119-84.5 203.5T1248 1664h-188v-595h199l30-232h-229V689q0-56 23.5-84t91.5-28l122-1V369q-63-9-178-9-136 0-217.5 80T820 666v171H620v232h200v595H288q-119 0-203.5-84.5T0 1376V416q0-119 84.5-203.5T288 128h960z"/></svg></a></li><li><a href="https://x.com/intermediano" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 32 448 448" aria-hidden="true"><path d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm297.1 84L257.3 234.6 379.4 396H283.8L209 298.1 123.3 396H75.8l111-126.9L69.7 116h98l67.7 89.5L313.6 116h47.5zM323.3 367.6L153.4 142.9H125.1L296.9 367.6h26.3z"/></svg></a></li><li><a href="https://www.linkedin.com/company/intermediano-inc" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 128 1536 1536" aria-hidden="true"><path d="M237 1414h231V720H237v694zm246-908q-1-52-36-86t-93-34-94.5 34-36.5 86q0 51 35.5 85.5T351 626h1q59 0 95-34.5t36-85.5zm585 908h231v-398q0-154-73-233t-193-79q-136 0-209 117h2V720H595q3 66 0 694h231v-388q0-38 7-56 15-35 45-59.5t74-24.5q116 0 116 157v371zm468-998v960q0 119-84.5 203.5T1248 1664H288q-119 0-203.5-84.5T0 1376V416q0-119 84.5-203.5T288 128h960q119 0 203.5 84.5T1536 416z"/></svg></a></li><li><a href="https://www.tiktok.com/@intermediano_inc" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg></a></li><li><a href="https://www.instagram.com/intermediano.inc/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 128 1536 1536" aria-hidden="true"><path d="M1024 896q0-106-75-181t-181-75-181 75-75 181 75 181 181 75 181-75 75-181zm138 0q0 164-115 279t-279 115-279-115-115-279 115-279 279-115 279 115 115 279zm108-410q0 38-27 65t-65 27-65-27-27-65 27-65 65-27 65 27 27 65zM768 266q-7 0-76.5-.5t-105.5 0-96.5 3-103 10T315 297q-50 20-88 58t-58 88q-11 29-18.5 71.5t-10 103-3 96.5 0 105.5.5 76.5-.5 76.5 0 105.5 3 96.5 10 103T169 1349q20 50 58 88t88 58q29 11 71.5 18.5t103 10 96.5 3 105.5 0 76.5-.5 76.5.5 105.5 0 96.5-3 103-10 71.5-18.5q50-20 88-58t58-88q11-29 18.5-71.5t10-103 3-96.5 0-105.5-.5-76.5.5-76.5 0-105.5-3-96.5-10-103T1367 443q-20-50-58-88t-88-58q-29-11-71.5-18.5t-103-10-96.5-3-105.5 0-76.5.5zm768 630q0 229-5 317-10 208-124 322t-322 124q-88 5-317 5t-317-5q-208-10-322-124T5 1213q-5-88-5-317t5-317q10-208 124-322t322-124q88-5 317-5t317 5q208 10 322 124t124 322q5 88 5 317z"/></svg></a></li></ul></div>
+      <div><h4>Servicios</h4><a href="eor.html">Employer of Record</a><a href="nomina.html">Outsourcing de nómina</a><a href="reclutamiento.html">Reclutamiento</a><a href="desarrollo-negocio.html">Desarrollo de negocio</a><a href="movilidad.html">Plataforma de movilidad</a></div>
+      <div><h4>Empresa</h4><a href="nosotros.html">Nosotros</a><a href="paises.html">Dónde estamos</a><a href="contacto.html">Contacto</a></div>
+      <div><h4>Recursos</h4><a href="blog.html">Blog</a><a href="revistas.html">Revistas</a><a href="preguntas-frecuentes.html">Preguntas frecuentes</a><a href="index.html#newsletter">Newsletter</a><a href="https://recruitment.intermediano.com/job-openings" target="_blank" rel="noopener">Ofertas de empleo</a><a href="https://wa.me/5521968971176" target="_blank" rel="noopener">WhatsApp</a></div>
+    </div>
+    <div class="ft-base"><span>© Intermediano Inc.</span><span class="ft-legal"><a href="#">Política de datos</a><a href="#">Cookies</a><a href="#">Aviso legal</a><a href="preguntas-frecuentes.html">FAQ</a></span></div>
+  </div>
+</footer>
+<a class="wa-fab" href="https://wa.me/5521968971176" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.5 5.8 1.5 7 0 12.6-5.6 12.6-12.5S23 3 16 3zm0 22.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.4 1.2 1.2-4.3-.3-.4a10.2 10.2 0 0 1-1.6-5.5C5.4 9.8 10.1 5.2 16 5.2s10.6 4.6 10.6 10.3S21.9 25.8 16 25.8zm5.8-7.6c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.7 3.2 1.3 3.2.9 3.8.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg></a>
+<script src="calculadora/js/vendor/jspdf.umd.min.js"></script>
+<!-- Webhook del flujo de n8n «Intermediano - Leads de la calculadora». Sin esta línea, la calculadora solo descarga el PDF. -->
+<script>window.CALCULADORA_WEBHOOK = 'https://n8n.intermediano.com/webhook/calculadora-lead';</script>
+<script type="module" src="calculadora/js/app.js"></script>
+<script type="module" src="/intermediano-chat.js?v=20261127b"></script>
+<script src="intermediano-chat-aviso.js?v=20261127" defer></script>
+<!-- Agenda de llamadas (formulario + Cal.com) y comprobación de correo de empresa: archivos compartidos -->
+<script src="correo-empresa.js" defer></script>
+<script src="intermediano-agenda.js" defer></script>
+<script src="calculadora/imcalc.js" defer></script>
+</body>
+</html>

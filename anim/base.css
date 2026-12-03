@@ -1,0 +1,27 @@
+@font-face{font-family:"Google Sans Flex";font-weight:400 700;font-display:block;src:url(../fonts/google-sans-flex-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Google Sans Flex";font-weight:400 700;font-display:block;src:url(../fonts/google-sans-flex-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C4,U+A720-A7FF}
+:root{--red:#d92c2c;--ink:#1a1a1a;--mut:#777;--ok:#1f7a3d;--okbg:#e3f4e8}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{margin:0;overflow:hidden;background:#1a1a1a}
+#root{position:relative;overflow:hidden;font-family:"Google Sans Flex",Arial,sans-serif;letter-spacing:-.02em;color:var(--ink);font-optical-sizing:auto}
+.bg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;transform-origin:50% 50%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.18) 45%,rgba(0,0,0,.5) 100%)}
+.card{position:absolute;background:#fff;border-radius:22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.06)}
+.note{position:absolute;display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.97);border-radius:22px;padding:18px 24px;box-shadow:0 26px 50px -24px rgba(0,0,0,.55)}
+.note b{display:block;font-size:26px;font-weight:600;line-height:1.2}
+.note small{display:block;font-size:21px;color:var(--mut);margin-top:2px}
+.note em{margin-left:auto;font-style:normal;font-size:20px;font-weight:600;color:var(--ok);padding-left:16px}
+.note em.r{color:var(--red)}
+.ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#f2f2f2;flex:0 0 auto;font-size:24px;font-weight:700;overflow:hidden}
+.ic img{width:52px;height:52px;border-radius:50%}
+.ic.ok{background:var(--okbg);color:var(--ok)}
+.ic.red{background:#fde7e7;color:var(--red)}
+.k{font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a;font-weight:500}
+.ln{display:block;height:12px;border-radius:6px;background:#ececec;margin:14px 0}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:19px;font-weight:600;padding:6px 14px;border-radius:999px;background:var(--okbg);color:var(--ok)}
+.stamp{position:absolute;display:grid;place-items:center;color:var(--red);border:5px solid currentColor;border-radius:12px;padding:10px 22px;font-size:30px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.brand{position:absolute;left:36px;top:32px;display:flex;align-items:center;gap:10px;color:#fff;font-size:20px;font-weight:600;letter-spacing:.02em;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--red)}
+/* Portada: la animación va encima de la foto de la tarjeta (sin foto, sombra ni ciudad propias) y deja libre abajo el nombre del servicio */
+#bg,.shade,.brand{display:none!important}
+#stage{transform:scale(.8);transform-origin:50% 3%}

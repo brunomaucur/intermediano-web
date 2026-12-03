@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<link rel="stylesheet" href="base.css">
+<style>
+html,body{width:100%;height:100%;background:transparent}
+#root{width:960px;height:1200px}
+#stage{position:absolute;left:0;top:0;width:960px;height:1200px;overflow:hidden}
+.contract{left:150px;top:230px;width:660px;padding:44px 48px 40px}
+.contract h4{font-size:34px;font-weight:600;margin:10px 0 18px;letter-spacing:-.03em}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+.sig div{position:relative;border-top:2px solid #cfcfcf;padding-top:8px;font-size:18px;color:#8a8a8a}
+.sig svg{position:absolute;left:0;bottom:36px;width:100%;height:60px;fill:none;stroke:#1d2b5c;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.stamp{left:540px;top:500px;transform:rotate(-12deg);background:rgba(255,255,255,.0)}
+.n1{left:70px;top:820px;width:600px}
+.n2{left:150px;top:930px;width:600px}
+.n3{left:230px;top:1040px;width:600px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="eor" data-start="0" data-duration="8" data-width="1920" data-height="2400" data-fps="60">
+<div id="stage">
+  <img id="bg" class="bg clip" src="../img/paises/colombia.jpg" alt="" data-start="0" data-duration="8">
+  <div class="shade clip" data-start="0" data-duration="8"></div>
+  <div class="brand clip" data-start="0" data-duration="8"><i></i>Bogotá, Colombia</div>
+  <div id="contract" class="card contract clip" data-start="0" data-duration="8">
+    <div class="k">Employment contract</div>
+    <h4>Local contract · Colombia</h4>
+    <i class="ln" style="width:92%"></i><i class="ln" style="width:78%"></i><i class="ln" style="width:86%"></i><i class="ln" style="width:60%"></i>
+    <div class="sig">
+      <div><svg viewBox="0 0 260 60"><path id="s1" d="M8 44c18-26 34-34 42-18s-12 26 4 18 28-34 40-22-4 22 12 14 30-24 46-16 20 10 34 4 22-10 34-8 20 6 30 2"/></svg>Employer</div>
+      <div><svg viewBox="0 0 260 60"><path id="s2" d="M10 38c16-14 30-26 38-12s-14 22 0 18 20-30 34-18 0 18 14 14 38-26 56-12 26 8 54-2 18-4 30-2"/></svg>Employee</div>
+    </div>
+  </div>
+  <div id="stamp" class="stamp clip" data-start="0" data-duration="8">Signed</div>
+  <div id="n1" class="note n1 clip" data-start="0" data-duration="8"><span class="ic ok">✓</span><span><b>Contract signed</b><small>New hire in Colombia</small></span><em>Today</em></div>
+  <div id="n2" class="note n2 clip" data-start="0" data-duration="8"><span class="ic"><img src="../img/flags/co.svg" alt=""></span><span><b>Social security registration</b><small>Completed</small></span><em>✓</em></div>
+  <div id="n3" class="note n3 clip" data-start="0" data-duration="8"><span class="ic red">$</span><span><b>First payroll</b><small>Scheduled</small></span><em class="r">Nov 30</em></div>
+</div>
+</div>
+<script src="i18n.js"></script>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true, repeat: -1 });
+  const len = p => p.getTotalLength();
+  ["#s1","#s2"].forEach(id => { const p = document.querySelector(id); const L = len(p); gsap.set(p, { strokeDasharray: L, strokeDashoffset: L }); });
+  gsap.set("#contract", { y: 140, opacity: 0, rotate: -2 });
+  gsap.set("#stamp", { scale: 2.2, opacity: 0, rotate: -24 });
+  gsap.set(["#n1","#n2","#n3"], { y: 60, opacity: 0 });
+  // fondo: zoom suave de ida y vuelta (bucle perfecto)
+  tl.fromTo("#bg", { scale: 1 }, { scale: 1.07, duration: 4, ease: "sine.inOut" }, 0)
+    .to("#bg", { scale: 1, duration: 4, ease: "sine.inOut" }, 4);
+  tl.to("#contract", { y: 0, opacity: 1, rotate: -2, duration: .9, ease: "power3.out" }, .3)
+    .to("#s1", { strokeDashoffset: 0, duration: .9, ease: "power1.inOut" }, 1.1)
+    .to("#s2", { strokeDashoffset: 0, duration: .9, ease: "power1.inOut" }, 1.8)
+    .to("#stamp", { scale: 1, opacity: 1, rotate: -12, duration: .45, ease: "back.out(2.2)" }, 2.7)
+    .to("#contract", { y: 6, duration: .12, yoyo: true, repeat: 1, ease: "power1.out" }, 2.95)
+    .to("#n1", { y: 0, opacity: 1, duration: .6, ease: "power3.out" }, 3.4)
+    .to("#n2", { y: 0, opacity: 1, duration: .6, ease: "power3.out" }, 3.9)
+    .to("#n3", { y: 0, opacity: 1, duration: .6, ease: "power3.out" }, 4.4)
+    // salida para volver al estado inicial
+    .to(["#n3","#n2","#n1"], { y: 40, opacity: 0, duration: .45, stagger: .08, ease: "power2.in" }, 6.7)
+    .to("#stamp", { opacity: 0, scale: 1.3, duration: .4, ease: "power2.in" }, 6.9)
+    .to("#contract", { y: 140, opacity: 0, duration: .6, ease: "power2.in" }, 7.05)
+    .set(["#s1","#s2"], { strokeDashoffset: (i, el) => len(el) }, 7.7)
+    .set({}, {}, 8);
+  window.__timelines["eor"] = tl;
+  // Animación en vivo: se ajusta al tamaño del marco y se repite sin fin
+  (function(){
+    var root=document.getElementById("root");
+    function fit(){ root.style.zoom = (document.documentElement.clientWidth / 960); }
+    addEventListener("resize", fit); fit();
+    // portada: queda como imagen fija (momento 5 s, todo a la vista) y la portada la reproduce al pasar el cursor
+    window.animTL = tl;
+    tl.seek(5, false).pause();
+  })();
+</script>
+</body>
+</html>

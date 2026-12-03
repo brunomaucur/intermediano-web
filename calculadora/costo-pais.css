@@ -1,0 +1,81 @@
+/* Páginas «Cuánto cuesta contratar a una persona en <país>».
+   Reutiliza calculadora.css (.cc, .cc-panel, .cc-btn…) y añade lo propio con prefijo cp-, acotado bajo .cp. */
+
+.cp .cp-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(20px, 3vw, 48px); align-items: end; margin-bottom: 24px; }
+.cp .cp-head h1 { font-size: clamp(32px, 3.4vw, 48px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 500; max-width: 15em; }
+.cp .cp-respuesta { margin-top: 16px; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.55; color: #333; max-width: 38em; }
+.cp .cp-vigencia { margin-top: 10px; font-size: 12.5px; color: var(--cc-gray); }
+.cp .cp-botones { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.cp .cp-total-grande { margin-top: 16px; }
+.cp .cp-aviso { margin-top: 8px; }
+.cp .cp-bloque { margin-top: 16px; }
+
+.cp .cp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.cp .cp-tabla { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+.cp .cp-tabla thead th { text-align: left; font-weight: 500; font-size: 12.5px; color: var(--cc-gray); padding: 0 12px 10px 0; border-bottom: 1px solid var(--cc-ink); white-space: nowrap; }
+.cp .cp-tabla tbody th { text-align: left; font-weight: 400; padding: 10px 12px 10px 0; vertical-align: top; }
+.cp .cp-tabla tbody td { padding: 10px 12px 10px 0; vertical-align: top; color: var(--cc-gray); }
+.cp .cp-tabla tbody tr { border-bottom: 1px solid var(--cc-line); }
+.cp .cp-tabla .cp-num { text-align: right; color: var(--cc-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cp .cp-tabla thead .cp-num { color: var(--cc-gray); }
+.cp .cp-tabla a { color: var(--cc-ink); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: #b9bec5; }
+.cp .cp-tabla a:hover { text-decoration-color: var(--cc-ink); }
+.cp .cp-grupo th { padding: 18px 0 8px; font-weight: 500; font-size: 13.5px; color: var(--cc-ink); }
+.cp .cp-grupo:first-child th { padding-top: 10px; }
+.cp .cp-total th, .cp .cp-total td { font-weight: 500; color: var(--cc-ink); border-top: 1px solid var(--cc-ink); }
+.cp .cp-gris { color: var(--cc-gray); }
+.cp .cp-confirmar { margin-left: 6px; font-size: 12.5px; color: var(--cc-gray); white-space: nowrap; }
+.cp .cp-confirmar::before { content: "· "; }
+
+/* Preguntas frecuentes: mismo formato que «Lo que debes saber» de las páginas de servicio */
+.cp .cp-know { margin-top: var(--sec, clamp(72px, 8vw, 128px)); display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.6fr); gap: clamp(24px, 4vw, 72px); }
+.cp .cp-know h2 { margin: 0; font-size: clamp(28px, 2.6vw, 42px); line-height: 1.08; letter-spacing: -.03em; font-weight: 500; }
+.cp .cp-kp { margin: 12px 0 0; color: #555; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.55; max-width: 22em; }
+.cp .cp-kp-more { margin: 22px 0 0; }
+.cp .cp-tcta { position: relative; display: inline-block; padding-bottom: 8px; color: var(--cc-ink); font-size: clamp(16px, 1.2vw, 18px); letter-spacing: -.02em; line-height: 1; text-decoration: none; }
+.cp .cp-tc-top { position: relative; display: flex; align-items: center; gap: 10px; }
+.cp .cp-tc-top svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s cubic-bezier(.34, 1.4, .64, 1), opacity .3s; }
+.cp .cp-tc-l { position: absolute; left: 0; top: 50%; transform: translateY(-50%) scale(0) rotate(-90deg); opacity: 0; }
+.cp .cp-tc-t { transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.cp .cp-tc-line { position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: #c9cfd6; overflow: hidden; }
+.cp .cp-tc-line::after { content: ""; position: absolute; inset: 0; background: var(--cc-red); transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.65, 0, .35, 1); }
+.cp .cp-tcta:hover .cp-tc-l, .cp .cp-tcta:focus-visible .cp-tc-l { transform: translateY(-50%) scale(1) rotate(0); opacity: 1; }
+.cp .cp-tcta:hover .cp-tc-t, .cp .cp-tcta:focus-visible .cp-tc-t { transform: translateX(26px); }
+.cp .cp-tcta:hover .cp-tc-r, .cp .cp-tcta:focus-visible .cp-tc-r { transform: scale(0) rotate(90deg); opacity: 0; }
+.cp .cp-tcta:hover .cp-tc-line::after, .cp .cp-tcta:focus-visible .cp-tc-line::after { transform: scaleX(1); }
+.cp .cp-fq { position: relative; margin: 0 0 10px; border-radius: clamp(18px, 2vw, 26px); background: var(--c); transition: transform .45s cubic-bezier(.34, 1.4, .64, 1), box-shadow .4s; }
+.cp .cp-fq:hover { transform: translateX(4px); }
+.cp .cp-fq.open { box-shadow: 0 20px 40px -28px rgba(0, 0, 0, .35); }
+.cp .cp-fq h3 { margin: 0; font-size: inherit; font-weight: inherit; }
+.cp .cp-fq-q { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; padding: clamp(18px, 1.8vw, 24px) clamp(18px, 2vw, 26px); border: 0; background: none; cursor: pointer; text-align: left; font: inherit; color: var(--cc-ink); }
+.cp .cp-fq-q span { font-size: clamp(17px, 1.4vw, 20px); font-weight: 600; letter-spacing: -.025em; line-height: 1.25; }
+.cp .cp-fq-x { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--cc-ink); transition: transform .5s cubic-bezier(.34, 1.5, .64, 1); }
+.cp .cp-fq-x::before, .cp .cp-fq-x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.8px; margin: -.9px 0 0 -6px; border-radius: 2px; background: #fff; }
+.cp .cp-fq-x::after { transform: rotate(90deg); }
+.cp .cp-fq.open .cp-fq-x { transform: rotate(135deg); }
+.cp .cp-fq-q:focus-visible { outline: 2px solid var(--cc-ink); outline-offset: -4px; border-radius: inherit; }
+.cp .cp-fq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.2, .9, .25, 1); }
+.cp .cp-fq.open .cp-fq-a { grid-template-rows: 1fr; }
+.cp .cp-fq-a > div { overflow: hidden; min-height: 0; }
+.cp .cp-fq-a p { margin: 0; padding: 0 clamp(18px, 2vw, 26px) clamp(20px, 2vw, 26px); max-width: 52em; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.6; color: #333; }
+.cp .cp-acciones { margin-top: 22px; }
+@media (prefers-reduced-motion: reduce) { .cp .cp-fq, .cp .cp-fq-x, .cp .cp-fq-a, .cp .cp-tc-top svg, .cp .cp-tc-t, .cp .cp-tc-line::after { transition: none; } }
+
+@media (max-width: 860px) {
+  .cp .cp-head, .cp .cp-know { grid-template-columns: minmax(0, 1fr); }
+}
+/* En móvil, cada fila de las tablas pasa a ser una ficha (sin desplazamiento lateral) */
+@media (max-width: 600px) {
+  .cp .cp-scroll { overflow: visible; }
+  .cp .cp-tabla, .cp .cp-tabla tbody, .cp .cp-tabla tr, .cp .cp-tabla th, .cp .cp-tabla td { display: block; width: 100%; }
+  .cp .cp-tabla thead { display: none; }
+  .cp .cp-tabla tbody tr { padding: 12px 0; }
+  .cp .cp-tabla tbody th { padding: 0 0 6px; font-weight: 500; }
+  .cp .cp-tabla tbody td { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; text-align: right; color: var(--cc-ink); }
+  .cp .cp-tabla tbody td::before { content: attr(data-col); flex: none; color: var(--cc-gray); text-align: left; }
+  .cp .cp-tabla tbody td.cp-num { white-space: normal; }
+  .cp .cp-tabla td.cp-vacia { display: none; }
+  .cp .cp-grupo { padding: 14px 0 4px !important; border-bottom: 1px solid var(--cc-ink) !important; }
+  .cp .cp-grupo th { padding: 0 0 6px; }
+  .cp .cp-total th, .cp .cp-total td { border-top: 0; }
+}

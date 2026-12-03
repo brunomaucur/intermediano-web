@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<link rel="stylesheet" href="base.css">
+<style>
+html,body{width:100%;height:100%;background:transparent}
+#root{width:1280px;height:800px}
+#stage{position:absolute;left:0;top:0;width:1280px;height:800px;overflow:hidden}
+.pass{position:absolute;left:150px;top:170px;width:330px;height:440px;border-radius:18px;background:#5e1b1d;box-shadow:0 30px 60px -26px rgba(0,0,0,.7);padding:16px 16px 16px 30px}
+.pg{position:relative;width:100%;height:100%;background:#fbf8f2;border-radius:10px;padding:26px 24px;overflow:hidden}
+.pg .k{color:#9a8f7c}
+.pg .ln{background:#ebe5d8;height:11px;margin:13px 0}
+.photo{width:92px;height:112px;border-radius:8px;background:#e6dfd0;margin:18px 0 8px}
+.vs{position:absolute;right:16px;top:150px;width:156px;height:156px;border-radius:50%;border:6px solid var(--red);color:var(--red);display:grid;place-items:center;text-align:center;font-size:20px;font-weight:800;letter-spacing:.08em;line-height:1.2;text-transform:uppercase}
+.vs2{position:absolute;left:20px;bottom:26px;border:5px solid #1d2b5c;color:#1d2b5c;border-radius:10px;padding:8px 14px;font-size:18px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.trip{position:absolute;left:560px;top:150px;width:620px;height:300px}
+.trip svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.trip path{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:10 12;opacity:.75}
+.pin{position:absolute;display:flex;flex-direction:column;align-items:center;gap:10px;transform:translate(-50%,-50%)}
+.pin img{width:78px;height:78px;border-radius:50%;box-shadow:0 0 0 6px #fff,0 18px 30px -12px rgba(0,0,0,.6)}
+.pin span{background:#fff;font-size:20px;font-weight:600;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.plane{position:absolute;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 12px 24px -10px rgba(0,0,0,.6)}
+.plane svg{width:28px;height:28px;fill:#fff}
+.n1{left:600px;top:560px;width:540px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="movilidad" data-start="0" data-duration="8" data-width="2560" data-height="1600" data-fps="60">
+<div id="stage">
+  <img id="bg" class="bg clip" src="../img/paises/canada.jpg" alt="" data-start="0" data-duration="8">
+  <div id="shade" class="shade clip" data-start="0" data-duration="8"></div>
+  <div id="brand" class="brand clip" data-start="0" data-duration="8"><i></i>Canada</div>
+  <div id="pass" class="pass clip" data-start="0" data-duration="8"><div class="pg">
+    <div class="k">Passport · Visas</div>
+    <div class="photo"></div><i class="ln" style="width:70%"></i><i class="ln" style="width:52%"></i><i class="ln" style="width:62%"></i>
+    <div class="vs" id="vs">Visa<br>approved</div>
+    <div class="vs2" id="vs2">Entry · CA</div>
+  </div></div>
+  <div id="trip" class="trip clip" data-start="0" data-duration="8">
+    <svg viewBox="0 0 620 300"><path id="arc" d="M70 230 C 200 20, 420 20, 550 120"/></svg>
+    <div class="pin" id="pa" style="left:70px;top:230px"><img src="../img/flags/br.svg" alt=""><span>Brazil</span></div>
+    <div class="pin" id="pb" style="left:550px;top:120px"><img src="../img/flags/ca.svg" alt=""><span>Canada</span></div>
+    <div class="plane" id="plane"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
+  </div>
+  <div id="n1" class="note n1 clip" data-start="0" data-duration="8"><span class="ic ok">✓</span><span><b>Work visa approved</b><small>Relocation from Brazil to Canada</small></span><em>Today</em></div>
+</div>
+</div>
+<script src="i18n.js"></script>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true, repeat: -1 });
+  const arc = document.getElementById("arc"), L = arc.getTotalLength(), plane = document.getElementById("plane");
+  const st = { t: 0 };
+  const fly = () => { const a = arc.getPointAtLength(L * st.t), b = arc.getPointAtLength(Math.min(L, L * st.t + 2)); const ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 90; gsap.set(plane, { x: a.x, y: a.y, rotate: ang }); };
+  gsap.set("#pass", { y: 100, opacity: 0, rotate: -6 });
+  gsap.set("#vs", { scale: 2, opacity: 0, rotate: -30 });
+  gsap.set("#vs2", { scale: 2, opacity: 0, rotate: 10 });
+  gsap.set(["#pa","#pb"], { scale: 0 });
+  gsap.set("#plane", { opacity: 0 });
+  gsap.set("#trip svg", { opacity: 0 });
+  gsap.set("#n1", { y: 50, opacity: 0 });
+  tl.fromTo("#bg", { scale: 1, x: 0 }, { scale: 1.06, x: 18, duration: 4, ease: "sine.inOut" }, 0)
+    .to("#bg", { scale: 1, x: 0, duration: 4, ease: "sine.inOut" }, 4);
+  tl.to("#pass", { y: 0, opacity: 1, rotate: -4, duration: .8, ease: "power3.out" }, .3)
+    .to("#trip svg", { opacity: 1, duration: .5 }, .6)
+    .to("#pa", { scale: 1, duration: .45, ease: "back.out(2)" }, .8)
+    .to("#pb", { scale: 1, duration: .45, ease: "back.out(2)" }, 1.0)
+    .to("#plane", { opacity: 1, duration: .2 }, 1.3)
+    .to(st, { t: 1, duration: 2.0, ease: "power1.inOut", onUpdate: fly }, 1.3)
+    .to("#plane", { scale: .6, opacity: 0, duration: .3 }, 3.3)
+    .to("#vs", { scale: 1, opacity: 1, rotate: 12, duration: .45, ease: "back.out(2.2)" }, 3.4)
+    .to("#pass", { y: 6, duration: .12, yoyo: true, repeat: 1 }, 3.62)
+    .to("#vs2", { scale: 1, opacity: 1, rotate: -8, duration: .4, ease: "back.out(2.2)" }, 3.9)
+    .to("#n1", { y: 0, opacity: 1, duration: .6, ease: "power3.out" }, 4.3)
+    .to("#n1", { y: 40, opacity: 0, duration: .4, ease: "power2.in" }, 6.7)
+    .to(["#pb","#pa"], { scale: 0, duration: .35, stagger: .08, ease: "power2.in" }, 6.8)
+    .to("#pass", { y: 100, opacity: 0, duration: .55, ease: "power2.in" }, 7.05)
+    .to("#trip svg", { opacity: 0, duration: .4 }, 6.9)
+    .set("#vs", { scale: 2, opacity: 0, rotate: -30 }, 7.7)
+    .set("#vs2", { scale: 2, opacity: 0, rotate: 10 }, 7.7)
+    .set("#plane", { scale: 1 }, 7.7)
+    .to(st, { t: 0, duration: .01, onUpdate: fly }, 7.72)
+    .set({}, {}, 8);
+  fly();
+  window.__timelines["movilidad"] = tl;
+  // Animación en vivo: se ajusta al tamaño del marco y se repite sin fin
+  (function(){
+    var root=document.getElementById("root");
+    function fit(){ root.style.zoom = (document.documentElement.clientWidth / 1280); }
+    addEventListener("resize", fit); fit();
+    // portada: queda como imagen fija (momento 5 s, todo a la vista) y la portada la reproduce al pasar el cursor
+    window.animTL = tl;
+    tl.seek(5, false).pause();
+  })();
+</script>
+</body>
+</html>

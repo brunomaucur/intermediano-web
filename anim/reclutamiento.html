@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<link rel="stylesheet" href="base.css">
+<style>
+html,body{width:100%;height:100%;background:transparent}
+#root{width:1280px;height:800px}
+#stage{position:absolute;left:0;top:0;width:1280px;height:800px;overflow:hidden}
+.head{left:50%;top:110px;transform:translateX(-50%);display:flex;align-items:center;gap:20px;padding:18px 28px;white-space:nowrap}
+.head b{font-size:26px;font-weight:600}
+.head small{font-size:21px;color:var(--mut)}
+.head .num{font-size:26px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums;min-width:150px;text-align:right}
+.cvs{position:absolute;left:0;right:0;top:270px;display:flex;justify-content:center;gap:22px}
+.cv{position:relative;width:196px;height:250px;background:#fff;border-radius:20px;padding:24px 22px;box-shadow:0 26px 50px -26px rgba(0,0,0,.6)}
+.av{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:700;margin-bottom:16px}
+.cv .ln{height:10px;margin:11px 0}
+.tag{position:absolute;left:22px;bottom:20px;background:var(--red);color:#fff;font-size:17px;font-weight:600;padding:6px 12px;border-radius:999px;transform:scale(0);transform-origin:0 50%}
+.cnt{left:50%;top:600px;transform:translateX(-50%);display:flex;gap:40px;padding:20px 34px;white-space:nowrap}
+.cnt div{font-size:20px;color:var(--mut)}
+.cnt b{display:block;font-size:34px;color:#1a1a1a;font-variant-numeric:tabular-nums}
+.cnt .r b{color:var(--red)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="reclutamiento" data-start="0" data-duration="8" data-width="2560" data-height="1600" data-fps="60">
+<div id="stage">
+  <img id="bg" class="bg clip" src="../img/paises/peru.jpg" alt="" data-start="0" data-duration="8">
+  <div id="shade" class="shade clip" data-start="0" data-duration="8"></div>
+  <div id="brand" class="brand clip" data-start="0" data-duration="8"><i></i>Lima, Peru</div>
+  <div id="head" class="note head clip" data-start="0" data-duration="8"><span class="ic"><img src="../img/flags/pe.svg" alt=""></span><span><b>Sales Manager</b><small>Hiring process</small></span></div>
+  <div id="cvs" class="cvs clip" data-start="0" data-duration="8">
+    <div class="cv" id="c1"><div class="av" style="background:#f3dcda;color:#b31f23">LM</div><i class="ln" style="width:80%"></i><i class="ln" style="width:60%"></i><i class="ln" style="width:90%"></i><span class="tag">Shortlisted</span></div>
+    <div class="cv" id="c2"><div class="av" style="background:#e4e8f2;color:#2c3e73">JP</div><i class="ln" style="width:70%"></i><i class="ln" style="width:85%"></i><i class="ln" style="width:55%"></i><span class="tag">Shortlisted</span></div>
+    <div class="cv" id="c3"><div class="av" style="background:#e3f1e6;color:#1f7a3d">AS</div><i class="ln" style="width:88%"></i><i class="ln" style="width:62%"></i><i class="ln" style="width:75%"></i><span class="tag">Shortlisted</span></div>
+    <div class="cv" id="c4"><div class="av" style="background:#f4ecdc;color:#8a5a12">RC</div><i class="ln" style="width:66%"></i><i class="ln" style="width:90%"></i><i class="ln" style="width:58%"></i><span class="tag">Shortlisted</span></div>
+    <div class="cv" id="c5"><div class="av" style="background:#ece3f2;color:#5b2c73">DV</div><i class="ln" style="width:84%"></i><i class="ln" style="width:58%"></i><i class="ln" style="width:72%"></i><span class="tag">Shortlisted</span></div>
+  </div>
+  <div id="cnt" class="note cnt clip" data-start="0" data-duration="8"><div>Candidates<b id="n1">0</b></div><div>Interviews<b id="n2">0</b></div><div class="r">Shortlist<b id="n3">0</b></div></div>
+</div>
+</div>
+<script src="i18n.js"></script>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true, repeat: -1 });
+  const st = { a: 0, b: 0, c: 0 };
+  const paint = () => { n1.textContent = Math.round(32 * st.a); n2.textContent = Math.round(12 * st.b); n3.textContent = Math.round(3 * st.c); };
+  const cards = ["#c1","#c2","#c3","#c4","#c5"];
+  gsap.set("#head", { y: -40, opacity: 0 });
+  gsap.set(cards, { y: 120, opacity: 0, rotate: (i) => [-4, 2, -1, 3, -3][i] });
+  gsap.set("#cnt", { y: 40, opacity: 0 });
+  tl.fromTo("#bg", { scale: 1, x: 0 }, { scale: 1.06, x: -20, duration: 4, ease: "sine.inOut" }, 0)
+    .to("#bg", { scale: 1, x: 0, duration: 4, ease: "sine.inOut" }, 4);
+  tl.to("#head", { y: 0, opacity: 1, duration: .6, ease: "power3.out" }, .3)
+    .to(cards, { y: 0, opacity: 1, duration: .7, stagger: .12, ease: "power3.out" }, .6)
+    .to("#cnt", { y: 0, opacity: 1, duration: .6, ease: "power3.out" }, 1.2)
+    .to(st, { a: 1, duration: 1.2, ease: "power2.out", onUpdate: paint }, 1.3)
+    .to(st, { b: 1, duration: 1.0, ease: "power2.out", onUpdate: paint }, 2.2)
+    // dos candidatos quedan fuera
+    .to(["#c2","#c4"], { opacity: .35, scale: .92, y: 18, filter: "grayscale(1)", duration: .6, ease: "power2.out" }, 3.0)
+    .to(["#c1","#c3","#c5"], { y: -14, scale: 1.04, rotate: 0, duration: .6, ease: "power3.out" }, 3.2)
+    .to(["#c1 .tag","#c3 .tag","#c5 .tag"], { scale: 1, duration: .4, stagger: .15, ease: "back.out(2.4)" }, 3.6)
+    .to(st, { c: 1, duration: .6, ease: "none", onUpdate: paint }, 3.6)
+    // salida
+    .to("#cnt", { y: 40, opacity: 0, duration: .4, ease: "power2.in" }, 6.7)
+    .to(cards, { y: 120, opacity: 0, duration: .5, stagger: .06, ease: "power2.in" }, 6.8)
+    .to("#head", { y: -40, opacity: 0, duration: .4, ease: "power2.in" }, 7.2)
+    .set(["#c2","#c4"], { scale: 1, filter: "grayscale(0)" }, 7.75)
+    .set(["#c1","#c3","#c5"], { scale: 1 }, 7.75)
+    .set(".tag", { scale: 0 }, 7.75)
+    .set(cards, { rotate: (i) => [-4, 2, -1, 3, -3][i] }, 7.76)
+    .to(st, { a: 0, b: 0, c: 0, duration: .01, onUpdate: paint }, 7.77)
+    .set({}, {}, 8);
+  paint();
+  window.__timelines["reclutamiento"] = tl;
+  // Animación en vivo: se ajusta al tamaño del marco y se repite sin fin
+  (function(){
+    var root=document.getElementById("root");
+    function fit(){ root.style.zoom = (document.documentElement.clientWidth / 1280); }
+    addEventListener("resize", fit); fit();
+    // portada: queda como imagen fija (momento 5 s, todo a la vista) y la portada la reproduce al pasar el cursor
+    window.animTL = tl;
+    tl.seek(5, false).pause();
+  })();
+</script>
+</body>
+</html>

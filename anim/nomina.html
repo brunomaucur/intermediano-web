@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<link rel="stylesheet" href="base.css">
+<style>
+html,body{width:100%;height:100%;background:transparent}
+#root{width:1080px;height:1080px}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1080px;overflow:hidden}
+.slip{left:250px;top:170px;width:580px;padding:40px 44px 36px}
+.slip .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.row{display:flex;align-items:baseline;gap:12px;font-size:24px;color:#454545;padding:9px 0}
+.row i{flex:1;border-bottom:2px dotted #d4d4d4;transform:translateY(-6px)}
+.row b{font-weight:600;color:#1a1a1a;font-variant-numeric:tabular-nums;min-width:120px;text-align:right}
+.row.m b{color:#8a8a8a}
+.row.t{border-top:2px solid #1a1a1a;margin-top:12px;padding-top:16px;color:#1a1a1a;font-weight:700}
+.row.t b{font-weight:700;font-size:28px}
+#paid{position:absolute;right:40px;top:36px;transform:scale(0)}
+.bar{position:absolute;left:250px;top:720px;width:580px;padding:22px 26px}
+.bar .lbl{display:flex;justify-content:space-between;font-size:21px;color:#454545;margin-bottom:12px}
+.bar .lbl b{color:#1a1a1a}
+.track{height:12px;border-radius:99px;background:#eee;overflow:hidden}
+.fill{height:100%;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);border-radius:99px}
+.curs{position:absolute;left:0;right:0;top:880px;display:flex;justify-content:center;gap:14px}
+.cur{display:inline-flex;align-items:center;gap:10px;padding:10px 20px 10px 10px;border-radius:999px;background:rgba(255,255,255,.95);font-size:22px;font-weight:600;box-shadow:0 18px 30px -18px rgba(0,0,0,.6)}
+.cur img{width:36px;height:36px;border-radius:50%}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="nomina" data-start="0" data-duration="8" data-width="2160" data-height="2160" data-fps="60">
+<div id="stage">
+  <img id="bg" class="bg clip" src="../img/paises/mexico.jpg" alt="" data-start="0" data-duration="8">
+  <div id="shade" class="shade clip" data-start="0" data-duration="8"></div>
+  <div id="brand" class="brand clip" data-start="0" data-duration="8"><i></i>Mexico City</div>
+  <div id="slip" class="card slip clip" data-start="0" data-duration="8">
+    <div class="hd"><span class="k">Payslip · November</span></div>
+    <div class="row"><span>Base salary</span><i></i><b id="v1">0</b></div>
+    <div class="row"><span>Overtime</span><i></i><b id="v2">0</b></div>
+    <div class="row"><span>Year-end bonus</span><i></i><b id="v3">0</b></div>
+    <div class="row m"><span>Contributions &amp; taxes</span><i></i><b id="v4">0</b></div>
+    <div class="row t"><span>Net pay · MXN</span><i></i><b id="v5">0</b></div>
+    <span id="paid" class="chip">✓ Paid</span>
+  </div>
+  <div id="bar" class="card bar clip" data-start="0" data-duration="8"><div class="lbl"><span>Payments sent</span><b id="cnt">0 / 48</b></div><div class="track"><div id="fill" class="fill"></div></div></div>
+  <div id="curs" class="curs clip" data-start="0" data-duration="8">
+    <span class="cur"><img src="../img/flags/mx.svg" alt="">MXN</span><span class="cur"><img src="../img/flags/br.svg" alt="">BRL</span><span class="cur"><img src="../img/flags/cl.svg" alt="">CLP</span><span class="cur"><img src="../img/flags/co.svg" alt="">COP</span><span class="cur"><img src="../img/flags/pe.svg" alt="">PEN</span>
+  </div>
+</div>
+</div>
+<script src="i18n.js"></script>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true, repeat: -1 });
+  const fmt = n => Math.round(n).toLocaleString("en-US");
+  const nums = [["#v1",24000],["#v2",1800],["#v3",2000],["#v4",-3100],["#v5",24700]];
+  const st = { p: 0 };
+  const paint = () => { nums.forEach(([id, v]) => { document.querySelector(id).textContent = (v < 0 ? "−" : "") + fmt(Math.abs(v) * st.p); }); document.querySelector("#cnt").textContent = Math.round(48 * st.q) + " / 48"; };
+  st.q = 0;
+  gsap.set("#slip", { y: 120, opacity: 0, rotate: 2 });
+  gsap.set("#bar", { y: 60, opacity: 0 });
+  gsap.set(".cur", { y: 40, opacity: 0 });
+  tl.fromTo("#bg", { scale: 1.06 }, { scale: 1, duration: 4, ease: "sine.inOut" }, 0)
+    .to("#bg", { scale: 1.06, duration: 4, ease: "sine.inOut" }, 4);
+  tl.to("#slip", { y: 0, opacity: 1, rotate: 1, duration: .9, ease: "power3.out" }, .3)
+    .to(st, { p: 1, duration: 1.6, ease: "power2.out", onUpdate: paint }, 1.0)
+    .to("#bar", { y: 0, opacity: 1, duration: .6, ease: "power3.out" }, 2.4)
+    .to("#fill", { scaleX: 1, duration: 1.4, ease: "power1.inOut" }, 2.8)
+    .to(st, { q: 1, duration: 1.4, ease: "power1.inOut", onUpdate: paint }, 2.8)
+    .to("#paid", { scale: 1, duration: .45, ease: "back.out(2.4)" }, 4.25)
+    .to(".cur", { y: 0, opacity: 1, duration: .5, stagger: .1, ease: "power3.out" }, 4.5)
+    .to(".cur", { y: -8, duration: .3, stagger: .12, yoyo: true, repeat: 1, ease: "sine.inOut" }, 5.6)
+    .to(".cur", { y: 30, opacity: 0, duration: .35, stagger: .05, ease: "power2.in" }, 6.8)
+    .to("#bar", { y: 40, opacity: 0, duration: .4, ease: "power2.in" }, 6.95)
+    .to("#slip", { y: 120, opacity: 0, duration: .55, ease: "power2.in" }, 7.1)
+    .set("#paid", { scale: 0 }, 7.7)
+    .set("#fill", { scaleX: 0 }, 7.7)
+    .to(st, { p: 0, q: 0, duration: .01, onUpdate: paint }, 7.75)
+    .set({}, {}, 8);
+  paint();
+  window.__timelines["nomina"] = tl;
+  // Animación en vivo: se ajusta al tamaño del marco y se repite sin fin
+  (function(){
+    var root=document.getElementById("root");
+    function fit(){ root.style.zoom = (document.documentElement.clientWidth / 1080); }
+    addEventListener("resize", fit); fit();
+    // portada: queda como imagen fija (momento 5 s, todo a la vista) y la portada la reproduce al pasar el cursor
+    window.animTL = tl;
+    tl.seek(5, false).pause();
+  })();
+</script>
+</body>
+</html>
